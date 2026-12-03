@@ -195,11 +195,28 @@ ul.task-list input[type="checkbox"] {
 
 // Profile
 
+// Phones: a photo card swiped sideways must not widen (and zoom out) the page.
+@media (max-width: 575.98px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 .profile {
   width: 100%;
 
   .profile-card-stack {
     position: relative;
+    // swipe support: browser keeps vertical scrolling, JS handles horizontal drags
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+
+    img {
+      -webkit-user-drag: none; // no image drag ghost
+      -webkit-touch-callout: none; // no iOS long-press image menu
+    }
     // extra space so rotated/translated back cards don't clip into text
     margin-right: 18px;
     margin-bottom: 10px;

@@ -82,12 +82,65 @@ layout: default
                   }, 680);
                 }
 
+                var suppressClickUntil = 0;
+
                 stack.addEventListener('click', function(e) {
+                  if (Date.now() < suppressClickUntil) return;
                   var clicked = e.target.closest('.profile-card');
                   if (!clicked) return;
                   var pos = parseInt(clicked.dataset.pos);
                   if (pos > 0) bringToFront(pos);
                 });
+
+                // Touch swipe: the front card follows the finger horizontally;
+                // release past the threshold (or with a quick flick) to cycle.
+                // Swipe left -> next photo, swipe right -> previous photo.
+                // Vertical scrolling is left to the browser (touch-action: pan-y).
+                var drag = null;
+
+                function frontCard() {
+                  return cards.find(function(c) { return c.dataset.pos === '0'; });
+                }
+
+                stack.addEventListener('touchstart', function(e) {
+                  if (e.touches.length !== 1 || stack.dataset.animating === 'true') return;
+                  var t = e.touches[0];
+                  drag = { x: t.clientX, y: t.clientY, t: Date.now(), dx: 0, axis: null, card: frontCard() };
+                }, { passive: true });
+
+                stack.addEventListener('touchmove', function(e) {
+                  if (!drag) return;
+                  var t = e.touches[0];
+                  var dx = t.clientX - drag.x;
+                  var dy = t.clientY - drag.y;
+                  if (!drag.axis) {
+                    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+                    drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+                    if (drag.axis === 'x') drag.card.style.transition = 'none';
+                  }
+                  if (drag.axis !== 'x') return;
+                  drag.dx = dx;
+                  drag.card.style.transform = 'translateX(' + dx + 'px) rotate(' + dx * 0.06 + 'deg)';
+                }, { passive: true });
+
+                function endDrag() {
+                  if (!drag) return;
+                  var d = drag;
+                  drag = null;
+                  if (d.axis !== 'x') return;
+                  suppressClickUntil = Date.now() + 400;
+                  var width = stack.getBoundingClientRect().width;
+                  var velocity = Math.abs(d.dx) / Math.max(1, Date.now() - d.t);
+                  var swiped = Math.abs(d.dx) > width * 0.25 || (Math.abs(d.dx) > 30 && velocity > 0.3);
+                  // Clearing the inline styles lets the CSS transition animate the
+                  // card from where the finger left it to its new (or old) slot.
+                  d.card.style.transition = '';
+                  d.card.style.transform = '';
+                  if (swiped) bringToFront(d.dx < 0 ? 1 : n - 1);
+                }
+
+                stack.addEventListener('touchend', endDrag);
+                stack.addEventListener('touchcancel', endDrag);
               });
             </script>
           {% else %}
