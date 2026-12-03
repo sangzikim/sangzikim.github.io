@@ -466,7 +466,7 @@ ninja.data = [{
           section: "News",},{id: "news-my-essay-on-u-s-rok-japan-technology-cooperation-appears-in-why-trilateralism-matters-east-west-center-amp-amp-u-s-department-of-state-2026-eng-jap-kor",
           title: 'My essay on U.S.–ROK–Japan technology cooperation appears in Why Trilateralism Matters (East-West Center...',
           description: "",
-          section: "News",},{id: "news-i-was-selected-as-the-recipient-of-the-skku-2026-president-s-list-1-out-of-all-college-of-computing-and-informatics",
+          section: "News",},{id: "news-i-was-selected-as-the-recipient-of-the-skku-2026-president-s-list-1-out-of-all-college-of-computing-and-informatics-find-my-info-here",
           title: 'I was selected as the recipient of the SKKU 2026 President’s list! (1...',
           description: "",
           section: "News",},{id: "news-my-debut-paper-as-sole-first-author-understanding-multimodal-social-interaction-beyond-the-image-plane-is-now-on-arxiv",
