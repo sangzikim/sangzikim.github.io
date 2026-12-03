@@ -7,4 +7,4 @@ category: academic
 home: true
 ---
 
-I was selected as the recipient of the **SKKU 2026 President's list!** (1 out of all College of Computing and Informatics)
+I was selected as the recipient of the **SKKU 2026 President's list!** (1 out of all College of Computing and Informatics) Find my info [here](https://presidentlist.skku.edu/presidentlist/2026_list.do)!
