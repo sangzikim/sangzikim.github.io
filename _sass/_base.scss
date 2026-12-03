@@ -204,10 +204,16 @@ ul.task-list input[type="checkbox"] {
     margin-right: 18px;
     margin-bottom: 10px;
 
-    // mobile: stack is full-width, so the 7deg back card dips ~12vw below
-    // the front card; reserve that space so the bio doesn't overlap it
+    // mobile: shrink the stack and keep every card on screen.
+    // With front-card width W (aspect 1320x2346), the 7deg back card reaches
+    // ~0.21W + 11px past the front card's right edge and ~0.12W + 11px below
+    // it, so the whole stack spans ~1.21W + 11px. Percent margins resolve
+    // against .profile's width, so this scales with the screen.
     @media (max-width: 575.98px) {
-      margin-bottom: calc(12.5vw + 1.5rem);
+      width: 60%;
+      margin-left: calc((100% - 72.5% - 11px) / 2); // center the full stack
+      margin-right: 0;
+      margin-bottom: calc(7.5% + 11px + 1.25rem); // room for the dipped back card
     }
   }
 
