@@ -203,6 +203,12 @@ ul.task-list input[type="checkbox"] {
     // extra space so rotated/translated back cards don't clip into text
     margin-right: 18px;
     margin-bottom: 10px;
+
+    // mobile: stack is full-width, so the 7deg back card dips ~12vw below
+    // the front card; reserve that space so the bio doesn't overlap it
+    @media (max-width: 575.98px) {
+      margin-bottom: calc(12.5vw + 1.5rem);
+    }
   }
 
   .profile-card {
