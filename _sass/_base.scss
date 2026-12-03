@@ -2019,6 +2019,12 @@ html.transition *:after {
   // Home page bio text (_pages/about.md) — very slightly smaller than body copy.
   .about-bio {
     font-size: 0.95rem;
+
+    // bold key phrases in the accent color: <strong class="hl">...</strong>
+    .hl {
+      color: var(--global-theme-color);
+      font-weight: 700;
+    }
   }
 
   .post-meta {
