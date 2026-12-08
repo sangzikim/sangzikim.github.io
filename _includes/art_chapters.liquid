@@ -1,12 +1,18 @@
 <nav class="art-chapters" aria-label="Art page chapters">
   <div class="art-chapters-inner">
-    <a href="#chapter-botanical" class="art-chip is-active" data-target="chapter-botanical">
+    <button type="button" class="art-chip art-chip--shelf" aria-label="Back to all notebooks">
+      <i class="fa-solid fa-book" aria-hidden="true"></i>
+      <span class="art-chip-label">All notebooks</span>
+    </button>
+    <a href="#chapter-botanical" class="art-chip is-active" data-target="chapter-botanical" data-book="botanical">
       <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-      <span>Botanical Illustration</span>
+      <span class="art-chip-label">Botanical Illustration</span>
+      <span class="art-chip-short">Botanical</span>
     </a>
-    <a href="#chapter-museums" class="art-chip" data-target="chapter-museums">
+    <a href="#chapter-museums" class="art-chip" data-target="chapter-museums" data-book="museums">
       <i class="fa-solid fa-landmark-dome" aria-hidden="true"></i>
-      <span>Galleries &amp; Museums</span>
+      <span class="art-chip-label">Galleries &amp; Museums</span>
+      <span class="art-chip-short">Museums</span>
     </a>
   </div>
 </nav>
@@ -62,11 +68,25 @@
   }
   .art-chip.is-active i { color: #b0603a; }
 
+  /* "All notebooks" chip: only meaningful when the shelf script runs */
+  .art-chip--shelf {
+    display: none;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  html.art-shelf-on .art-chip--shelf { display: inline-flex; }
+  .art-chip-short { display: none; }
+
   /* anchor targets sit clear of the site navbar + sticky tab bar */
   #chapter-botanical, #chapter-museums { scroll-margin-top: 116px; }
 
   @media (max-width: 520px) {
     .art-chip { padding: 0.45rem 0.8rem; font-size: 0.82rem; gap: 0.4rem; }
+    .art-chip-label { display: none; }
+    .art-chip-short { display: inline; }
+    .art-chip--shelf { padding: 0.45rem 0.7rem; }
     .art-chapters { top: 56px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -74,74 +94,3 @@
     .art-chip { transition: none; }
   }
 </style>
-
-<script>
-  (function () {
-    // The chapter sections are rendered AFTER this script in the page, so wait
-    // for the full DOM before wiring up — otherwise getElementById() returns
-    // null, sections is empty, and the click handlers never attach.
-    function init() {
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.art-chip'));
-    var sections = chips
-      .map(function (c) { return document.getElementById(c.dataset.target); })
-      .filter(Boolean);
-    if (!sections.length) return;
-
-    function activate(id) {
-      chips.forEach(function (c) { c.classList.toggle('is-active', c.dataset.target === id); });
-    }
-
-    var LINE = 140; // px from viewport top (site navbar + sticky tab bar)
-
-    // Instant feedback on click, and hold that state while the smooth scroll
-    // is in flight so the scroll-spy below doesn't flip it back mid-animation.
-    var lockId = null, lockUntil = 0;
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        lockId = c.dataset.target;
-        lockUntil = Date.now() + 1500; // safety cap if the target is never reached
-        activate(lockId);
-      });
-    });
-
-    // Scroll-spy: the active chapter is the last one whose top has passed a
-    // reference line just below the sticky tab bar. Position-based, so it stays
-    // reliable even though each chapter is very tall.
-    function onScroll() {
-      if (lockId) {
-        var t = document.getElementById(lockId).getBoundingClientRect().top;
-        if (Math.abs(t - LINE) < 90 || Date.now() > lockUntil) {
-          lockId = null; // arrived (or timed out) — resume live tracking
-        } else {
-          return; // still scrolling to the clicked chapter; keep it active
-        }
-      }
-      var current = sections[0].id;
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].getBoundingClientRect().top - LINE <= 0) current = sections[i].id;
-      }
-      // snap to the last chapter once the page is scrolled to the very bottom
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        current = sections[sections.length - 1].id;
-      }
-      activate(current);
-    }
-
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        window.requestAnimationFrame(function () { onScroll(); ticking = false; });
-        ticking = true;
-      }
-    }, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    onScroll();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
-  })();
-</script>

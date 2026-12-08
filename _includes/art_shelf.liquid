@@ -1,0 +1,368 @@
+{% assign wl = site.data.wildlife %}
+{% assign mv = site.data.museums %}
+<!--
+  Art page "shelf": the page opens on two closed scrapbooks. Picking one flips
+  its cover open and shows only that chapter; the sticky tabs then switch books
+  or return to the shelf. Deep links (#chapter-botanical, #chapter-museums,
+  #visit-…) open the right book directly, and Back returns to the shelf.
+  Without JavaScript the shelf stays hidden and both chapters show as before.
+-->
+<script>
+  // Runs before the chapters are parsed, so the right book is visible from the
+  // first paint (no flash of the other chapter, and deep links can scroll).
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('art-shelf-on');
+    var h = location.hash.replace(/^#/, '');
+    var book = (h === 'chapter-botanical') ? 'botanical'
+      : (h === 'chapter-museums' || h.indexOf('visit-') === 0) ? 'museums' : null;
+    if (book) root.setAttribute('data-art-book', book);
+  })();
+</script>
+
+<section class="art-shelf" aria-label="Choose a scrapbook">
+  <header class="art-shelf-head">
+    <p class="art-shelf-kicker">Two scrapbooks · 2025–2026</p>
+    <h1 class="art-shelf-title">Pick a notebook</h1>
+  </header>
+
+  <div class="art-shelf-books">
+    <button type="button" class="art-book art-book--botanical" data-book="botanical" aria-label="Open {{ wl.title }}">
+      <span class="art-book-inner">
+        <span class="art-book-pages" aria-hidden="true">
+          <span class="art-book-page-kicker">{{ wl.kicker }}</span>
+          <span class="art-book-page-title">{{ wl.title }}</span>
+        </span>
+        <span class="art-book-cover">
+          <span class="art-book-spine" aria-hidden="true"></span>
+          <span class="art-book-kicker">Field notebook</span>
+          <span class="art-book-photo"><img src="{{ '/assets/img/art/covers/botanical-cover.jpg' | relative_url }}" alt="" loading="eager" /></span>
+          <span class="art-book-title">{{ wl.title }}</span>
+          <span class="art-book-meta">{{ wl.items | size }} plates<span class="art-book-meta-extra"> · Austin, Texas</span></span>
+        </span>
+      </span>
+    </button>
+
+    <button type="button" class="art-book art-book--museums" data-book="museums" aria-label="Open {{ mv.title }}">
+      <span class="art-book-inner">
+        <span class="art-book-pages" aria-hidden="true">
+          <span class="art-book-page-kicker">{{ mv.kicker }}</span>
+          <span class="art-book-page-title">{{ mv.title }}</span>
+        </span>
+        <span class="art-book-cover">
+          <span class="art-book-spine" aria-hidden="true"></span>
+          <span class="art-book-kicker">Travel notebook</span>
+          <span class="art-book-photo"><img src="{{ '/assets/img/art/covers/museums-cover.jpg' | relative_url }}" alt="" loading="eager" /></span>
+          <span class="art-book-title">{{ mv.title }}</span>
+          <span class="art-book-meta">{{ mv.visits | size }} visits<span class="art-book-meta-extra"> · across the States</span></span>
+        </span>
+      </span>
+    </button>
+  </div>
+
+  <p class="art-shelf-credit">Cover painting: Claude Monet, <em>Bridge over a Pond of Water Lilies</em> (1899), The Metropolitan Museum of Art.</p>
+</section>
+
+<style>
+  .art-shelf { display: none; }
+  html.art-shelf-on:not([data-art-book]) .art-shelf { display: block; }
+  html.art-shelf-on:not([data-art-book]) .art-chapters,
+  html.art-shelf-on:not([data-art-book]) .wildlife-illustration,
+  html.art-shelf-on:not([data-art-book]) .museum-visits { display: none; }
+  html.art-shelf-on[data-art-book="botanical"] .museum-visits { display: none; }
+  html.art-shelf-on[data-art-book="museums"] .wildlife-illustration { display: none; }
+
+  .art-shelf {
+    --shelf-ink: #34302a;
+    --shelf-ink-soft: #6f6656;
+    margin: 0.5rem auto 2.5rem;
+    max-width: 1000px;
+    text-align: center;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  }
+  .art-shelf-head { margin-bottom: clamp(1.6rem, 4vw, 2.6rem); }
+  .art-shelf-kicker {
+    margin: 0 0 0.35rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+  }
+  .art-shelf-title {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 400;
+    color: var(--global-text-color);
+  }
+
+  /* the books stand on a thin wooden shelf */
+  .art-shelf-books {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(1.2rem, 6vw, 4.5rem);
+    padding: 0 1rem 1.6rem;
+  }
+  .art-shelf-books::after {
+    content: "";
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 0.6rem;
+    height: 10px;
+    border-radius: 3px;
+    background: linear-gradient(#cdb994, #a98f63);
+    box-shadow: 0 10px 18px -10px rgba(43, 37, 26, 0.55);
+  }
+
+  .art-book {
+    position: relative;
+    z-index: 1;
+    width: clamp(140px, 27vw, 270px);
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    perspective: 1600px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .art-book:focus-visible { outline: none; }
+  .art-book:focus-visible .art-book-cover { box-shadow: 0 0 0 3px var(--global-theme-color), 0 22px 40px -22px rgba(43, 37, 26, 0.7); }
+
+  .art-book-inner {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(.2,.7,.2,1);
+  }
+
+  /* the page block behind the cover: visible as page edges, and as a title
+     page once the cover swings open */
+  .art-book-pages {
+    position: absolute;
+    top: 2.5%;
+    bottom: 2.5%;
+    left: 3%;
+    right: -6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 12%;
+    border-radius: 2px 5px 5px 2px;
+    background: #fbf7ec;
+    box-shadow:
+      inset 0 0 0 1px rgba(52, 48, 42, 0.08),
+      2px 0 0 #f1ead8, 4px 0 0 #e8dfc8, 6px 0 0 #ddd2b8,
+      0 24px 40px -24px rgba(43, 37, 26, 0.7);
+    color: var(--shelf-ink);
+  }
+  .art-book-page-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--shelf-ink-soft);
+  }
+  .art-book-page-title { font-size: clamp(0.95rem, 1.9vw, 1.35rem); line-height: 1.2; }
+
+  .art-book-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 9% 9% 8% 15%;
+    border-radius: 3px 8px 8px 3px;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    transition: transform 0.75s cubic-bezier(.3,.6,.15,1), box-shadow 0.45s ease;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      inset -6px 0 14px -10px rgba(0, 0, 0, 0.5),
+      0 22px 40px -22px rgba(43, 37, 26, 0.75);
+    color: #f6eedb;
+    /* faint linen weave */
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0 1px, transparent 1px 3px);
+  }
+  .art-book--botanical .art-book-cover { background-color: #4c5a3c; }
+  .art-book--museums .art-book-cover { background-color: #6b3327; }
+
+  .art-book-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 9%;
+    border-radius: 3px 0 0 3px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0.1) 70%, rgba(255,255,255,0.08));
+  }
+  .art-book-spine::after {
+    content: "";
+    position: absolute;
+    top: 6%;
+    bottom: 6%;
+    right: 22%;
+    border-right: 1px dashed rgba(246, 238, 219, 0.35);
+  }
+
+  .art-book-kicker {
+    font-size: clamp(0.55rem, 1vw, 0.68rem);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    color: inherit;
+  }
+  /* a print tipped onto the cover */
+  .art-book-photo {
+    display: block;
+    width: 72%;
+    margin: 7% 0 6%;
+    padding: 4px 4px 12px;
+    background: #fbf7ec;
+    border-radius: 2px;
+    transform: rotate(-1.6deg);
+    box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.6);
+  }
+  .art-book--museums .art-book-photo { transform: rotate(1.4deg); }
+  .art-book-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .art-book-title {
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    line-height: 1.2;
+    color: inherit;
+  }
+  .art-book-meta {
+    margin-top: auto;
+    white-space: nowrap;
+    font-size: clamp(0.55rem, 1vw, 0.7rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    color: inherit;
+  }
+
+  /* hover: lift the book and let the cover peek open */
+  @media (hover: hover) {
+    .art-book:hover .art-book-inner { transform: translateY(-8px) rotate(-0.6deg); }
+    .art-book:hover .art-book-cover { transform: rotateY(-16deg); }
+  }
+
+  /* opening: the cover swings all the way back, the other book steps aside */
+  .art-book.is-opening .art-book-inner { transform: translateY(-12px) scale(1.05); }
+  .art-book.is-opening .art-book-cover { transform: rotateY(-165deg); }
+  .art-book.is-leaving { opacity: 0; transform: translateY(14px) scale(0.95); }
+
+  .art-shelf-credit {
+    margin: 1.4rem auto 0;
+    max-width: 34rem;
+    font-size: 0.76rem;
+    color: var(--global-text-color-light);
+  }
+
+  /* the opened chapter (or the shelf, when returning) settles in */
+  .art-book-enter { animation: art-book-enter 0.55s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes art-book-enter {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .art-book-meta-extra { color: inherit; }
+
+  /* small covers: tighter print, shorter title block, count only */
+  @media (max-width: 560px) {
+    .art-book-cover { padding: 8% 8% 7% 14%; }
+    .art-book-photo { width: 70%; padding: 3px 3px 8px; margin: 6% 0 5%; }
+    .art-book-title { font-size: 0.82rem; }
+    .art-book-meta-extra { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .art-book, .art-book-inner, .art-book-cover { transition: none; }
+    .art-book-enter { animation: none; }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var root = document.documentElement;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var shelf = document.querySelector('.art-shelf');
+    var books = Array.prototype.slice.call(document.querySelectorAll('.art-book'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.art-chip[data-book]'));
+    var back = document.querySelector('.art-chip--shelf');
+    var sections = {
+      botanical: document.querySelector('.wildlife-illustration'),
+      museums: document.querySelector('.museum-visits')
+    };
+    if (!shelf || !sections.botanical || !sections.museums) return;
+    var busy = false;
+
+    function bookFromHash() {
+      var h = location.hash.replace(/^#/, '');
+      if (h === 'chapter-botanical') return 'botanical';
+      if (h === 'chapter-museums' || h.indexOf('visit-') === 0) return 'museums';
+      return null;
+    }
+    function current() { return root.getAttribute('data-art-book'); }
+
+    function settle(el) {
+      if (reduceMotion || !el) return;
+      el.classList.remove('art-book-enter');
+      void el.offsetWidth;
+      el.classList.add('art-book-enter');
+    }
+
+    function show(book, opts) {
+      opts = opts || {};
+      if (book) root.setAttribute('data-art-book', book); else root.removeAttribute('data-art-book');
+      chips.forEach(function (c) { c.classList.toggle('is-active', c.dataset.book === book); });
+      books.forEach(function (b) { b.classList.remove('is-opening', 'is-leaving'); });
+      if (opts.push) history.pushState({ artBook: book }, '', book ? '#chapter-' + book : location.pathname + location.search);
+      if (opts.animate) settle(book ? sections[book] : shelf);
+      if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    books.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (busy) return;
+        var book = b.dataset.book;
+        if (reduceMotion) { show(book, { push: true }); return; }
+        busy = true;
+        b.classList.add('is-opening');
+        books.forEach(function (o) { if (o !== b) o.classList.add('is-leaving'); });
+        setTimeout(function () { show(book, { push: true, animate: true }); busy = false; }, 700);
+      });
+    });
+
+    chips.forEach(function (c) {
+      c.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (c.dataset.book !== current()) show(c.dataset.book, { push: true, animate: true });
+        else window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+
+    if (back) back.addEventListener('click', function () { show(null, { push: true, animate: true }); });
+
+    // Back/forward and in-page hash links
+    function sync() {
+      var book = bookFromHash();
+      if (book === current()) return;
+      show(book, { animate: true, scroll: location.hash.indexOf('#visit-') !== 0 });
+    }
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+
+    // initial chip state
+    chips.forEach(function (c) { c.classList.toggle('is-active', c.dataset.book === current()); });
+  });
+</script>
