@@ -2,18 +2,23 @@
   Film look (toggle: `film_look` in _config.yml; set it to false to return to the
   plain site and the default crossfade between pages).
 
-  1. Background: a soft pastel iridescence (pink, periwinkle, mint, peach,
-     lavender) that drifts and slowly shifts hue, visible film grain, a gentle
-     vignette, and "crackle": dust specks, hairs and the odd scratch flickering
-     like old film in a projector.
+  1. Background: soft blobs of very light colour (sky blue, pink, butter
+     yellow, lavender, mint) billowing slowly past each other, visible film
+     grain, a gentle vignette, and "crackle": dust specks, hairs and the odd
+     scratch flickering like old film in a projector.
   2. Page changes: a camera shutter. Two black blades snap shut in a blink
      with a flash, and snap open on the next page while a faint warm light leak
      burns off.
   Visitors who ask for reduced motion get the still texture only.
 -->
 <div class="film-look" aria-hidden="true">
-  <div class="film-tint"></div>
-  <div class="film-glow"></div>
+  <div class="film-blobs">
+    <span class="film-blob film-blob--sky"></span>
+    <span class="film-blob film-blob--pink"></span>
+    <span class="film-blob film-blob--butter"></span>
+    <span class="film-blob film-blob--lavender"></span>
+    <span class="film-blob film-blob--mint"></span>
+  </div>
   <div class="film-vignette"></div>
   <div class="film-grain"></div>
   <canvas class="film-dust"></canvas>
@@ -43,40 +48,31 @@
   .film-look {
     z-index: -1;
     overflow: hidden;
-    -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 48%, rgba(0, 0, 0, 0.18) 35%, rgba(0, 0, 0, 0.6) 70%, #000 100%);
-    mask-image: radial-gradient(ellipse 62% 72% at 50% 48%, rgba(0, 0, 0, 0.18) 35%, rgba(0, 0, 0, 0.6) 70%, #000 100%);
+    -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 48%, rgba(0, 0, 0, 0.3) 35%, rgba(0, 0, 0, 0.7) 70%, #000 100%);
+    mask-image: radial-gradient(ellipse 62% 72% at 50% 48%, rgba(0, 0, 0, 0.3) 35%, rgba(0, 0, 0, 0.7) 70%, #000 100%);
   }
   .film-look > * { position: absolute; }
 
-  /* pearl: a barely-there cool/warm wash under the colour */
-  .film-tint {
-    inset: 0;
-    background: linear-gradient(160deg, rgba(240, 238, 250, 0.22), rgba(250, 242, 240, 0.18));
+  /* ambient colour: each blob drifts on its own slow loop, so they billow
+     past one another. Very light tints on white keep the page bright. */
+  .film-blobs { inset: 0; }
+  .film-blob {
+    position: absolute;
+    width: 62vmax;
+    height: 62vmax;
+    border-radius: 50%;
+    will-change: transform;
   }
-
-  /* dreamy iridescence: pastel light pooling at the edges, drifting and
-     slowly cycling its hue like light through a prism */
-  .film-glow {
-    inset: -20%;
-    background:
-      radial-gradient(52% 56% at 14% 18%, rgba(255, 190, 220, 0.26), transparent 72%),
-      radial-gradient(50% 54% at 86% 20%, rgba(190, 210, 255, 0.26), transparent 72%),
-      radial-gradient(54% 58% at 84% 84%, rgba(180, 238, 222, 0.24), transparent 72%),
-      radial-gradient(52% 56% at 16% 84%, rgba(255, 218, 186, 0.24), transparent 72%),
-      radial-gradient(44% 44% at 52% 50%, rgba(222, 206, 255, 0.16), transparent 72%);
-    filter: blur(28px);
-    animation:
-      film-glow 26s ease-in-out infinite alternate,
-      film-hue 40s linear infinite;
-  }
-  @keyframes film-glow {
-    from { transform: translate(-2%, -1%) scale(1) rotate(0deg); }
-    to   { transform: translate(3%, 2%) scale(1.08) rotate(6deg); }
-  }
-  @keyframes film-hue {
-    from { filter: blur(28px) hue-rotate(0deg); }
-    to   { filter: blur(28px) hue-rotate(360deg); }
-  }
+  .film-blob--sky      { left: -18vmax; top: -22vmax;   background: radial-gradient(circle, rgba(190, 226, 255, 0.85), transparent 66%); animation: blob-a 29s ease-in-out infinite alternate; }
+  .film-blob--pink     { right: -20vmax; top: -18vmax;  background: radial-gradient(circle, rgba(255, 208, 228, 0.8), transparent 66%);  animation: blob-b 34s ease-in-out infinite alternate; }
+  .film-blob--butter   { left: -16vmax; bottom: -24vmax; background: radial-gradient(circle, rgba(255, 238, 186, 0.85), transparent 66%); animation: blob-c 31s ease-in-out infinite alternate; }
+  .film-blob--lavender { right: 8vmax; top: 30%;        background: radial-gradient(circle, rgba(226, 216, 255, 0.7), transparent 66%);  animation: blob-d 38s ease-in-out infinite alternate; }
+  .film-blob--mint     { right: -22vmax; bottom: -22vmax; background: radial-gradient(circle, rgba(204, 244, 228, 0.8), transparent 66%); animation: blob-e 42s ease-in-out infinite alternate; }
+  @keyframes blob-a { 0% { transform: translate(0, 0) scale(1); }    50% { transform: translate(14vmax, 8vmax) scale(1.12); }   100% { transform: translate(6vmax, 18vmax) scale(0.94); } }
+  @keyframes blob-b { 0% { transform: translate(0, 0) scale(1); }    50% { transform: translate(-12vmax, 12vmax) scale(0.92); } 100% { transform: translate(-20vmax, 4vmax) scale(1.1); } }
+  @keyframes blob-c { 0% { transform: translate(0, 0) scale(1.05); } 50% { transform: translate(16vmax, -10vmax) scale(0.95); } 100% { transform: translate(8vmax, -4vmax) scale(1.12); } }
+  @keyframes blob-d { 0% { transform: translate(0, 0) scale(0.9); }  50% { transform: translate(-18vmax, -10vmax) scale(1.1); } 100% { transform: translate(-6vmax, 10vmax) scale(1); } }
+  @keyframes blob-e { 0% { transform: translate(0, 0) scale(1); }    50% { transform: translate(-14vmax, -14vmax) scale(1.08); } 100% { transform: translate(-4vmax, -20vmax) scale(0.94); } }
 
   .film-vignette {
     inset: 0;
@@ -164,7 +160,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .film-grain, .film-glow { animation: none; }
+    .film-grain, .film-blob { animation: none; }
     .film-dust { display: none; }
     .film-shutter { display: none !important; }
   }
