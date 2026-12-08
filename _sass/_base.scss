@@ -2476,6 +2476,13 @@ html.transition *:after {
       font-weight: 700;
     }
 
+    // keep a short word with its neighbour (e.g. "9 ministerial") without
+    // &nbsp;, which some serif fonts lack and replace with a wide fallback space
+    .nowrap {
+      white-space: nowrap;
+      color: inherit;
+    }
+
     // the research question, set apart from the prose as its own quote
     .bio-rq {
       margin: 0.2rem 0 1rem;
