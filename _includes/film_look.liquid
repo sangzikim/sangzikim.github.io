@@ -23,6 +23,8 @@
   <div class="film-grain"></div>
   <canvas class="film-dust"></canvas>
 </div>
+<!-- scratches stay crisp everywhere, so they sit outside the masked layer -->
+<canvas class="film-scratches" aria-hidden="true"></canvas>
 <div class="film-shutter" aria-hidden="true">
   <div class="film-leak"></div>
   <div class="film-blade film-blade--top"></div>
@@ -99,8 +101,16 @@
     100% { transform: translate(0, 0); }
   }
 
-  /* crackle: dust, hairs and scratches drawn by the script below */
+  /* crackle: dust and hairs (masked with the texture), scratches (unmasked) */
   .film-dust { inset: 0; width: 100%; height: 100%; }
+  .film-scratches {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
 
   /* ---------- 2. page transition ---------- */
   .film-shutter { z-index: 10000; visibility: hidden; overflow: hidden; }
@@ -161,7 +171,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .film-grain, .film-blob { animation: none; }
-    .film-dust { display: none; }
+    .film-dust, .film-scratches { display: none; }
     .film-shutter { display: none !important; }
   }
 </style>
@@ -174,10 +184,15 @@
 
     // ---- crackle: dust specks, hairs and the odd scratch, ~12 frames a second
     var canvas = document.querySelector('.film-dust');
-    if (canvas && !reduceMotion) {
+    var scanvas = document.querySelector('.film-scratches');
+    if (canvas && scanvas && !reduceMotion) {
       var ctx = canvas.getContext('2d');
-      var w = 0, h = 0, last = 0, scratch = null;
-      var resize = function () { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+      var sctx = scanvas.getContext('2d');
+      var w = 0, h = 0, last = 0, scratches = [];
+      var resize = function () {
+        w = canvas.width = scanvas.width = window.innerWidth;
+        h = canvas.height = scanvas.height = window.innerHeight;
+      };
       resize();
       window.addEventListener('resize', resize);
       var rand = function (a, b) { return a + Math.random() * (b - a); };
@@ -186,6 +201,7 @@
         if (document.hidden || t - last < 80) return;
         last = t;
         ctx.clearRect(0, 0, w, h);
+        sctx.clearRect(0, 0, w, h);
         var n = Math.round(rand(4, 14) * Math.max(1, (w * h) / 1500000));
         for (var i = 0; i < n; i++) {
           var dark = Math.random() < 0.8;
@@ -203,12 +219,25 @@
           ctx.bezierCurveTo(x + rand(-l, l), y + rand(-l, l), x + rand(-l, l), y + rand(-l, l), x + rand(-l, l), y + rand(-l, l));
           ctx.stroke();
         }
-        if (!scratch && Math.random() < 0.025) scratch = { x: rand(0.05, 0.95) * w, life: Math.round(rand(3, 9)) };
-        if (scratch) { // a vertical scratch that lingers for a few frames
-          ctx.fillStyle = 'rgba(40, 38, 50, 0.09)';
-          ctx.fillRect(scratch.x + rand(-1.5, 1.5), 0, 1, h);
-          if (--scratch.life <= 0) scratch = null;
+        // vertical scratches: dark or bright, a few at a time, each lingering
+        // and wobbling for a moment before it moves on
+        if (scratches.length < 2 && Math.random() < 0.07) {
+          var bright = Math.random() < 0.3;
+          scratches.push({
+            x: rand(0.04, 0.96) * w,
+            width: rand(0.8, 1.8),
+            alpha: bright ? rand(0.45, 0.7) : rand(0.16, 0.3),
+            color: bright ? '255, 255, 255' : '40, 38, 50',
+            top: Math.random() < 0.7 ? 0 : rand(0, h * 0.5),
+            life: Math.round(rand(5, 16))
+          });
         }
+        scratches = scratches.filter(function (sc) {
+          sc.x += rand(-1.2, 1.2);
+          sctx.fillStyle = 'rgba(' + sc.color + ',' + (sc.alpha * rand(0.7, 1)) + ')';
+          sctx.fillRect(sc.x, sc.top, sc.width, h - sc.top);
+          return --sc.life > 0;
+        });
       };
       requestAnimationFrame(draw);
     }
