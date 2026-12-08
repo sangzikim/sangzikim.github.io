@@ -4,6 +4,13 @@
 
 // Typography
 
+// Serif reading typeface site-wide (Charter on Apple devices, Georgia on Windows,
+// the system serif elsewhere). Icon fonts and code blocks set their own family.
+body {
+  font-family: "Charter", "Bitstream Charter", "Georgia", "Crimson Pro", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
 p,
 h1,
 h2,
@@ -2047,6 +2054,24 @@ html.transition *:after {
     .hl {
       color: var(--global-theme-color);
       font-weight: 700;
+    }
+
+    // research-area chips: <span class="area">...</span>
+    // a compact sans-serif label on a soft tint of the accent, so the fields
+    // read as tags against the serif prose instead of as more bold text.
+    .area {
+      display: inline-block;
+      padding: 0.05em 0.5em 0.1em;
+      border-radius: 5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.84em;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.5;
+      white-space: nowrap;
+      color: var(--global-theme-color);
+      background: color-mix(in srgb, var(--global-theme-color) 11%, transparent);
+      border: 1px solid color-mix(in srgb, var(--global-theme-color) 22%, transparent);
     }
   }
 
