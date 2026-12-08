@@ -139,8 +139,9 @@
       var targets = links.map(function (a) { return document.getElementById(a.dataset.target); });
       if (!column || targets.some(function (t) { return !t; })) return;
       var dots = links.map(function (a) { return a.querySelector('.side-toc-dot'); });
-      // elements that may stick out of the column (e.g. the tilted photo stack);
-      // the index steps aside while one of them is beside it
+      // blocks that may stick out of the column into the margin (e.g. the tilted
+      // photo stack). Measure their layout box, not the animated cards, and hide
+      // the index while one shares its rows, so animations never make it flicker.
       var avoid = toc.dataset.avoid ? Array.prototype.slice.call(document.querySelectorAll(toc.dataset.avoid)) : [];
       var GAP = 24, EDGE = 16;
       var dotY = [];
@@ -189,7 +190,7 @@
         var box = toc.getBoundingClientRect();
         var blocked = avoid.some(function (el) {
           var r = el.getBoundingClientRect();
-          return r.right > box.left - 8 && r.left < box.right && r.bottom > box.top - 8 && r.top < box.bottom + 8;
+          return r.bottom > box.top - 8 && r.top < box.bottom + 8;
         });
         toc.classList.toggle('is-visible', !blocked && tops[0] < window.innerHeight * 0.85 && last.bottom > window.innerHeight * 0.25);
       }
@@ -206,8 +207,6 @@
       }, { passive: true });
       window.addEventListener('resize', relayout);
       window.addEventListener('load', relayout);
-      // things that move on their own (e.g. the photos fanning out on load)
-      document.addEventListener('animationend', update);
 
       links.forEach(function (a, i) {
         a.addEventListener('click', function (e) {
