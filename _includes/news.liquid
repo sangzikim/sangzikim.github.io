@@ -9,7 +9,7 @@
         <table class="table table-sm table-borderless">
           {% for item in home_news %}
             <tr>
-              <th scope="row" style="width: 22%; white-space: nowrap;">{{ item.date | date: '%b %d, %Y' }}</th>
+              <th scope="row" style="width: 22%; white-space: nowrap;">{{ item.date | date: '%b %Y' }}</th>
               <td>
                 {% if item.inline %}
                   {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
@@ -34,7 +34,7 @@
         <table class="table table-sm table-borderless">
           {% for item in academic_news %}
             <tr>
-              <th scope="row" style="width: 22%; white-space: nowrap;">{{ item.date | date: '%b %d, %Y' }}</th>
+              <th scope="row" style="width: 22%; white-space: nowrap;">{{ item.date | date: '%b %Y' }}</th>
               <td>
                 {% if item.inline %}
                   {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
@@ -55,7 +55,7 @@
         <table class="table table-sm table-borderless">
           {% for item in extra_news %}
             <tr>
-              <th scope="row" style="width: 22%; white-space: nowrap;">{{ item.date | date: '%b %d, %Y' }}</th>
+              <th scope="row" style="width: 22%; white-space: nowrap;">{{ item.date | date: '%b %Y' }}</th>
               <td>
                 {% if item.inline %}
                   {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}

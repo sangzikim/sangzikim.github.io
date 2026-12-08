@@ -7,4 +7,4 @@ category: academic
 home: true
 ---
 
-I will be staying longer in UTCS as a visiting student researcher for Summer 2026!
+Extending my stay at **UTCS** as a visiting student researcher through Summer 2026!

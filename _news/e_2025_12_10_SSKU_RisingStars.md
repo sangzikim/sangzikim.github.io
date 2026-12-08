@@ -7,4 +7,4 @@ category: academic
 home: true
 ---
 
-I was named one of three **[2025 SKKU CSE Rising Stars](https://webzine.skku.edu/skkuzine/section/people01.do?articleNo=130314&article.offset=0&articleLimit=10)** for co-founding SKKAI, an unprecedented academic AI community!
+Named one of three **[2025 SKKU CSE Rising Stars](https://webzine.skku.edu/skkuzine/section/people01.do?articleNo=130314&article.offset=0&articleLimit=10)** for co-founding SKKAI, SKKU's first multidisciplinary AI society.

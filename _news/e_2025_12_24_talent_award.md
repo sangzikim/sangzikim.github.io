@@ -7,4 +7,4 @@ category: academic
 home: true
 ---
 
-I was named one of 60 nationwide recipients of the **[2025 Korea National Talent Award](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&lev=0&statusYN=W&s=moe&m=020402&opType=N&boardSeq=104997)** by the Ministry of Education for my dedication to bridging technology, diplomacy, and policy!
+Named one of 60 national recipients of the **[2025 Korea National Talent Award](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&lev=0&statusYN=W&s=moe&m=020402&opType=N&boardSeq=104997)** (Ministry of Education) for bridging technology, diplomacy, and policy.

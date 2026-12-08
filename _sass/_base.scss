@@ -1936,10 +1936,13 @@ footer.sticky-bottom {
   }
 }
 
-// News
+// News — a quiet date rail on the left, the item itself on the right.
+// Dates are small, muted, sans-serif month/year labels so the eye lands on
+// the content; hairlines separate items. On phones the date sits above the
+// text so each item gets the full width.
 
 .news {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 
   .news-section-title {
     font-size: 1rem;
@@ -1947,6 +1950,57 @@ footer.sticky-bottom {
 
   table {
     margin-bottom: 0.5rem;
+  }
+
+  tr + tr {
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  th,
+  td {
+    padding-top: 0.6rem !important;
+    padding-bottom: 0.6rem !important;
+    vertical-align: baseline;
+  }
+
+  th {
+    width: 6.5rem !important;
+    padding-right: 1rem !important;
+    white-space: nowrap;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--global-text-color-light);
+  }
+
+  td {
+    line-height: 1.6;
+    text-wrap: pretty;
+
+    strong,
+    strong a {
+      font-weight: 700;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    tr,
+    th,
+    td {
+      display: block;
+      width: auto !important;
+    }
+
+    th {
+      padding-bottom: 0 !important;
+    }
+
+    td {
+      padding-top: 0.15rem !important;
+    }
   }
 }
 
@@ -1972,18 +2026,10 @@ footer.sticky-bottom {
   }
 }
 
-// News on the home page: smaller, no scroll
+// News on the home page: same rhythm as the news page, no scroll
 .news-home {
-  font-size: 0.75rem;
-
   table {
     margin-bottom: 0;
-  }
-
-  th,
-  td {
-    padding-top: 0.15rem;
-    padding-bottom: 0.15rem;
   }
 }
 
