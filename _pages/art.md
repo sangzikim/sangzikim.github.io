@@ -1,7 +1,7 @@
 ---
 layout: default
 permalink: /art/
-title: art
+title: Art
 nav: true
 nav_order: 2
 ---

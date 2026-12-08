@@ -13,6 +13,11 @@
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
     {% endif %}
     {% include head.liquid %}
+    <script>
+      // Browsers without cross-page view transitions get a short fade-in instead
+      // (see "Page transitions" in _base.scss).
+      if (!('onpagereveal' in window)) document.documentElement.classList.add('page-fade');
+    </script>
   </head>
 
   <!-- Body -->

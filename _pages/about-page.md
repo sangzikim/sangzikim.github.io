@@ -1,7 +1,7 @@
 ---
 layout: default
 permalink: /about/
-title: about
+title: Journey
 nav: true
 nav_order: 1
 ---

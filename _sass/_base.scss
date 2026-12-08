@@ -2,6 +2,45 @@
  * Styles for the base elements of the theme.
  ******************************************************************************/
 
+// Page transitions
+// Moving between pages crossfades instead of cutting (cross-document view
+// transitions); the navbar is kept as its own layer so it stays put. Browsers
+// without that API fade the page content in (html.page-fade, set in
+// default.liquid). In-page anchor jumps scroll smoothly.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.28s;
+    animation-timing-function: ease;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.page-fade [role="main"] {
+    animation: page-fade-in 0.32s ease both;
+  }
+}
+
+.navbar {
+  view-transition-name: site-navbar;
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+// in-page anchors (e.g. #public-service) land clear of the fixed navbar
+.about-section-heading {
+  scroll-margin-top: 80px;
+}
+
 // Typography
 
 // Serif reading typeface site-wide (Charter on Apple devices, Georgia on Windows,

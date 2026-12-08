@@ -1,7 +1,7 @@
 ---
 layout: default
 permalink: /interviews/
-title: interviews
+title: Interviews
 nav: true
 nav_order: 4
 ---

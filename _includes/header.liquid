@@ -108,7 +108,8 @@
                     {%- assign url = p.url -%}
                   {%- endif %}
                   {%- assign is_download = false -%}
-                  {%- if p.title == 'cv' and p.cv_pdf -%}
+                  {%- assign p_title_down = p.title | downcase -%}
+                  {%- if p_title_down == 'cv' and p.cv_pdf -%}
                     {%- assign is_download = true -%}
                     {%- if p.cv_pdf contains '://' -%}
                       {%- assign url = p.cv_pdf -%}
@@ -136,7 +137,7 @@
             <!-- Search -->
             <li class="nav-item">
               <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
+                <span class="nav-link">Ctrl K <i class="ti ti-search"></i></span>
               </button>
             </li>
           {% endif %}

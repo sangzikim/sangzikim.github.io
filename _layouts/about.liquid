@@ -169,7 +169,7 @@ layout: default
     <!-- Projects -->
     {% if page.projects_home %}
       <h2 class="about-section-heading">
-        <a href="{{ '/projects/' | relative_url }}" style="color: inherit">Projects</a>
+        Projects
         <span class="coming-soon">(Coming Soon!)</span>
       </h2>
       {% include projects_home.liquid %}
@@ -178,7 +178,7 @@ layout: default
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
       <h2 class="about-section-heading">
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
+        News
       </h2>
       {% include news.liquid limit=true %}
     {% endif %}
@@ -191,7 +191,7 @@ layout: default
 
     <!-- Public Service -->
     {% if page.public_service_home %}
-      <h2 class="about-section-heading">Public Service</h2>
+      <h2 class="about-section-heading" id="public-service">Public Service</h2>
       {% include public_service_home.liquid %}
     {% endif %}
 
