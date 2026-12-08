@@ -1,0 +1,299 @@
+<!--
+  "Pick it up" viewer for the art page.
+  Clicking a plate (.wi-plate) or a museum photo (.mv-frame) lifts the image
+  out of its slot and flies it forward as a hand-held card that fills the
+  screen (FLIP animation). While held, it tilts a little with the pointer.
+  Clicking outside, the close button, or Esc puts it back where it came from.
+  Cmd/Ctrl/Shift/middle-click still open the image in a new tab.
+-->
+<style>
+  .al-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(24, 21, 16, 0.8);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    cursor: zoom-out;
+  }
+  .al-backdrop.is-on { opacity: 1; }
+
+  .al-fly {
+    position: fixed;
+    z-index: 2001;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    perspective: 1600px;
+    will-change: transform;
+  }
+  .al-card {
+    position: relative;
+    box-sizing: content-box; /* width = image width; the mat padding sits outside it */
+    background: #fffdf7;
+    border-radius: 5px;
+    box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.5);
+    transform-style: preserve-3d;
+    transition: box-shadow 0.55s ease, transform 0.25s ease-out;
+    overflow: hidden;
+  }
+  .al-fly.is-held .al-card {
+    box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.75), 0 18px 36px -18px rgba(0, 0, 0, 0.5);
+  }
+  .al-card img {
+    display: block;
+    border-radius: 3px;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  .al-cap {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    color: #34302a;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .al-fly.is-held .al-cap { opacity: 1; transition-delay: 0.15s; }
+  .al-cap strong { font-weight: 700; }
+  .al-cap em { color: #6f6656; }
+  .al-cap .al-sub {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: #8a7f6c;
+  }
+  /* glossy light that follows the pointer while the card is held */
+  .al-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--sx, 50%) var(--sy, 0%), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .al-fly.is-held .al-sheen { opacity: 1; }
+
+  .al-close {
+    position: fixed;
+    z-index: 2002;
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 253, 247, 0.14);
+    color: #fffdf7;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease, background 0.2s ease;
+  }
+  .al-close.is-on { opacity: 1; }
+  .al-close:hover, .al-close:focus-visible { background: rgba(255, 253, 247, 0.26); outline: none; }
+
+  /* the slot the image was lifted out of */
+  .al-lifted { opacity: 0 !important; }
+</style>
+
+<script>
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var OPEN_MS = reduceMotion ? 0 : 620;
+    var CLOSE_MS = reduceMotion ? 0 : 460;
+    var open = null; // the card currently held, if any
+
+    function text(root, sel) {
+      var el = root && root.querySelector(sel);
+      return el ? el.textContent.trim() : '';
+    }
+    function esc(s) {
+      return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+    }
+
+    // Caption written on the held card, taken from the card's own label.
+    function captionFor(anchor) {
+      var wi = anchor.closest('.wi-card');
+      if (wi) {
+        var also = text(wi, '.wi-also');
+        var common = text(wi, '.wi-common').replace(also, '').trim();
+        return '<strong>' + esc(common) + '</strong> <em>' + esc(text(wi, '.wi-sci')) + '</em>' +
+          '<span class="al-sub">' + esc(text(wi, '.wi-no')) + '</span>';
+      }
+      var fig = anchor.closest('.mv-photo');
+      var visit = anchor.closest('.mv-visit');
+      var artist = text(fig, '.mv-artist');
+      var line = artist
+        ? '<strong>' + esc(artist) + '</strong>, <em>' + esc(text(fig, '.mv-work')) + '</em>'
+        : '<strong>' + esc(text(fig, '.mv-place')) + '</strong>';
+      return line + '<span class="al-sub">' + esc(text(visit, '.mv-museum')) + ' · ' + esc(text(visit, '.mv-city')) + '</span>';
+    }
+
+    // Small leftover tilt of the source card (scrapbook rotation), in degrees.
+    function tiltOf(el) {
+      var card = el.closest('.wi-card, .mv-photo');
+      if (!card) return 0;
+      var t = getComputedStyle(card).transform;
+      if (!t || t === 'none') return 0;
+      var m = t.match(/matrix\(([^)]+)\)/);
+      if (!m) return 0;
+      var v = m[1].split(',').map(parseFloat);
+      return Math.atan2(v[1], v[0]) * 180 / Math.PI;
+    }
+
+    function lockScroll(on) {
+      var html = document.documentElement;
+      html.style.scrollbarGutter = on ? 'stable' : '';
+      html.style.overflow = on ? 'hidden' : '';
+    }
+
+    function hold(anchor) {
+      var src = anchor.querySelector('img');
+      if (!src) return;
+      var rect = src.getBoundingClientRect();
+      var ratio = (src.naturalWidth && src.naturalHeight) ? src.naturalWidth / src.naturalHeight : rect.width / rect.height;
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var pad = Math.round(Math.max(8, Math.min(16, vw * 0.015)));
+
+      var backdrop = document.createElement('div');
+      backdrop.className = 'al-backdrop';
+      var fly = document.createElement('div');
+      fly.className = 'al-fly';
+      fly.setAttribute('role', 'dialog');
+      fly.setAttribute('aria-modal', 'true');
+      var card = document.createElement('div');
+      card.className = 'al-card';
+      card.style.padding = pad + 'px';
+      var img = document.createElement('img');
+      img.src = src.currentSrc || src.src;
+      img.alt = src.alt;
+      var cap = document.createElement('div');
+      cap.className = 'al-cap';
+      cap.style.paddingTop = Math.round(pad * 0.8) + 'px';
+      cap.innerHTML = captionFor(anchor);
+      var sheen = document.createElement('div');
+      sheen.className = 'al-sheen';
+      card.appendChild(img);
+      card.appendChild(cap);
+      card.appendChild(sheen);
+      fly.appendChild(card);
+      var close = document.createElement('button');
+      close.className = 'al-close';
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Put it back');
+      close.innerHTML = '&times;';
+
+      // Size the card to fill the screen: measure the caption at a provisional
+      // width, then fit image + mat + caption inside ~90% of the viewport.
+      fly.style.visibility = 'hidden';
+      document.body.appendChild(fly);
+      function layout(capH) {
+        var maxW = vw * (vw < 600 ? 0.94 : 0.9) - 2 * pad;
+        var maxH = vh * (vw < 600 ? 0.82 : 0.88) - 2 * pad - capH;
+        var w = Math.min(maxW, maxH * ratio);
+        return { w: w, h: w / ratio };
+      }
+      function apply(sz) {
+        // the card is exactly as wide as the image, so the caption wraps under it
+        card.style.width = sz.w + 'px';
+        img.style.width = sz.w + 'px';
+        img.style.height = sz.h + 'px';
+      }
+      var size = layout(60);
+      apply(size);
+      size = layout(cap.offsetHeight);
+      apply(size);
+      var W = card.offsetWidth, H = card.offsetHeight;
+      var left = Math.round((vw - W) / 2), top = Math.round((vh - H) / 2);
+      fly.style.left = left + 'px';
+      fly.style.top = top + 'px';
+
+      // FLIP: start with the image exactly over its slot on the page.
+      function startTransform(r) {
+        var s = r.width / size.w;
+        var tx = r.left - pad * s - left;
+        var ty = r.top - pad * s - top;
+        return 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ') rotate(' + tiltOf(anchor) + 'deg)';
+      }
+      fly.style.transform = startTransform(rect);
+      fly.style.visibility = '';
+      document.body.appendChild(backdrop);
+      document.body.appendChild(close);
+      src.classList.add('al-lifted');
+      lockScroll(true);
+
+      void fly.offsetWidth; // commit the start frame
+      fly.style.transition = 'transform ' + OPEN_MS + 'ms cubic-bezier(.2,.95,.3,1.06)';
+      fly.style.transform = 'none';
+      backdrop.classList.add('is-on');
+      close.classList.add('is-on');
+      fly.classList.add('is-held');
+
+      // Hand-held tilt: follow the pointer a few degrees, with a moving sheen.
+      function onMove(e) {
+        if (e.pointerType === 'touch') return;
+        var b = card.getBoundingClientRect();
+        var x = (e.clientX - b.left) / b.width - 0.5;
+        var y = (e.clientY - b.top) / b.height - 0.5;
+        x = Math.max(-0.7, Math.min(0.7, x));
+        y = Math.max(-0.7, Math.min(0.7, y));
+        card.style.transform = 'rotateY(' + (x * 9) + 'deg) rotateX(' + (-y * 7) + 'deg)';
+        card.style.setProperty('--sx', (50 + x * 80) + '%');
+        card.style.setProperty('--sy', (50 + y * 80) + '%');
+      }
+      var settled = setTimeout(function () {
+        if (!reduceMotion) window.addEventListener('pointermove', onMove);
+      }, OPEN_MS);
+
+      function putBack() {
+        if (!open || open.closing) return;
+        open.closing = true;
+        clearTimeout(settled);
+        window.removeEventListener('pointermove', onMove);
+        document.removeEventListener('keydown', onKey);
+        card.style.transform = '';
+        fly.classList.remove('is-held');
+        backdrop.classList.remove('is-on');
+        close.classList.remove('is-on');
+        fly.style.transition = 'transform ' + CLOSE_MS + 'ms cubic-bezier(.45,0,.2,1)';
+        fly.style.transform = startTransform(src.getBoundingClientRect());
+        setTimeout(function () {
+          src.classList.remove('al-lifted');
+          fly.remove();
+          backdrop.remove();
+          close.remove();
+          lockScroll(false);
+          open = null;
+          anchor.focus({ preventScroll: true });
+        }, CLOSE_MS + 20);
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') putBack();
+      }
+
+      backdrop.addEventListener('click', putBack);
+      close.addEventListener('click', putBack);
+      // clicks on the card itself keep holding it; anywhere else puts it back
+      fly.addEventListener('click', function (e) {
+        if (!card.contains(e.target)) putBack();
+      });
+      document.addEventListener('keydown', onKey);
+      open = { putBack: putBack };
+      close.focus({ preventScroll: true });
+    }
+
+    document.addEventListener('click', function (e) {
+      var anchor = e.target.closest('.wi-plate, .mv-frame');
+      if (!anchor) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (!open) hold(anchor);
+    });
+  })();
+</script>

@@ -10,4 +10,5 @@ nav_order: 2
   {% include art_chapters.liquid %}
   {% include wildlife_illustration.liquid %}
   {% include museum_visits.liquid %}
+  {% include art_lightbox.liquid %}
 </div>

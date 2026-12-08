@@ -2118,22 +2118,25 @@ html.transition *:after {
       font-weight: 700;
     }
 
-    // research-area chips: <span class="area">...</span>
-    // a compact sans-serif label on a soft tint of the accent, so the fields
-    // read as tags against the serif prose instead of as more bold text.
+    // research-area highlights: <span class="area">...</span>
+    // drawn like a quick stroke of green highlighter behind the words: the ink
+    // sits on the lower part of the line, is a little denser at the start and
+    // end of the stroke, and has soft, uneven ends. Text keeps the serif face.
     .area {
-      display: inline-block;
-      padding: 0.05em 0.5em 0.1em;
-      border-radius: 5px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.84em;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      line-height: 1.5;
-      white-space: nowrap;
-      color: var(--global-theme-color);
-      background: color-mix(in srgb, var(--global-theme-color) 11%, transparent);
-      border: 1px solid color-mix(in srgb, var(--global-theme-color) 22%, transparent);
+      --hl-ink: color-mix(in srgb, var(--global-theme-color) 30%, transparent);
+      --hl-ink-dense: color-mix(in srgb, var(--global-theme-color) 42%, transparent);
+      margin: 0 -0.12em;
+      padding: 0 0.22em;
+      border-radius: 0.6em 0.25em 0.55em 0.3em;
+      font-weight: 700;
+      color: var(--global-text-color);
+      background-image:
+        linear-gradient(100deg, transparent 0.5%, var(--hl-ink-dense) 2.5%, var(--hl-ink) 8%, var(--hl-ink) 92%, var(--hl-ink-dense) 97.5%, transparent 99.5%);
+      background-repeat: no-repeat;
+      background-size: 100% 68%;
+      background-position: 0 88%;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
     }
   }
 
