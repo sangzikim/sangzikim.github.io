@@ -559,6 +559,15 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// My own name in author lists (publications and projects): a solid
+// underline, so it is easy to spot among coauthors.
+.author strong.author-self,
+.home-projects .project-authors strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 // Projects teaser on the home page
 // Research projects carry the accent rail; hands-on / build projects use a
 // quieter grey rail so the two kinds read differently at a glance.
