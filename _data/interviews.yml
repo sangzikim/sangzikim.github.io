@@ -1,6 +1,6 @@
-updated: 2026-02-24
+updated: 2026-12-08
 
-intro: "Press coverage and interviews about my work at SKKU, Government, and beyond.<br>Most linked articles are in Korean."
+intro: "Press coverage and interviews about my work at SKKU, in government, and beyond.<br>Most articles are in Korean."
 
 sections:
   - id: press
@@ -13,35 +13,35 @@ sections:
         title_original: "글로벌융합학부 김상호 학생, 2025 대한민국 인재상 수상"
         description: Department feature on receiving the 2025 Korea National Talent Award.
         url: https://sco.skku.edu/sco/community/news.do?mode=view&articleNo=213073&article.offset=0&articleLimit=10
-        image: /assets/img/interviews/aai_talent_award.jpg
+        image: /assets/img/interviews/aai_talent_award_thumb.jpg
         type: article
         note: Recognized for bridging technical expertise with social impact.
 
       - date: 2025-12-30
         source: SKKU
-        title: "SKKU Produces Four Recipients of the 2025 Korea National Talent Award"
+        title: "Four SKKU Students Receive the 2025 Korea National Talent Award"
         title_original: "성균관대, 2025 대한민국 인재상에 4명 수상자 배출"
-        description: University announcement on four SKKU recipients of the 2025 Korea National Talent Award.
+        description: SKKU's official announcement of its four recipients.
         url: https://www.skku.edu/skku/campus/skk_comm/news.do?mode=view&articleNo=133696&article.offset=0&articleLimit=10
-        image: /assets/img/interviews/skku_talent_award.jpg
+        image: /assets/img/interviews/skku_talent_award_thumb.jpg
         type: article
         note: Made my university's front-page headline!
 
       - date: 2025-07-15
         source: U.S. Embassy Tokyo
         title: "Young Trilateral Leaders Summit in Osaka (U.S.–Japan–Korea)"
-        description: U.S. Embassy readout on the Young Trilateral Leaders Summit convening next-generation U.S.–Japan–Korea leaders in Osaka.
+        description: U.S. Embassy readout on the summit of next-generation U.S., Japanese, and Korean leaders.
         url: https://jp.usembassy.gov/young-trilateral-leaders-summit-in-osaka-us-japan-korea/
-        image: /assets/img/interviews/ytl_osaka.jpg
+        image: /assets/img/interviews/ytl_osaka_thumb.jpg
         type: article
         note: Attended as the only STEM representative in the 15-member Korean delegation.
 
       - date: 2024-11-01
         source: U.S. Embassy Seoul
-        title: "U.S. Department of State TechCamp 2024 — Shaping the Future of Responsible AI"
-        description: U.S. Department of State TechCamp hosted by the U.S. Embassy in Seoul.
+        title: "U.S. Department of State TechCamp 2024: Shaping the Future of Responsible AI"
+        description: A responsible-AI workshop hosted by the U.S. Embassy in Seoul.
         url: https://kr.usembassy.gov/2024techcamp/
-        image: /assets/img/interviews/techcamp_2024.jpg
+        image: /assets/img/interviews/techcamp_2024_thumb.jpg
         type: article
         note: Developed an ethical AI filter using Low-Rank Adaptation (LoRA) for Korean industrial LLMs.
 
@@ -51,9 +51,9 @@ sections:
     items:
       - date: 2025-10-01
         source: SKKU Webzine
-        title: "“Three Students, Three Colors: Designing the Future with SW and AI” — Junwoo Park, Dongwan Kim, SangHo Kim"
+        title: "“Three Students, Three Colors: Designing the Future with SW and AI” (Junwoo Park, Dongwan Kim, and SangHo Kim)"
         title_original: "‘3인 3색, SW와 AI로 미래를 설계하다’ — 박준우, 김동완, 김상호 학우"
-        description: Student Success Story featuring three students designing the future through software and AI.
+        description: A Student Success Story feature on three students working in software and AI.
         url: https://www.skku.edu/skku/research/industry/StudentChallenge_view.do?mode=view&articleNo=130468&article.offset=0&articleLimit=9
         image: /assets/img/interviews/three_students.jpg
         type: interview
@@ -67,14 +67,14 @@ sections:
         url: https://www.ceojhn.com/news/articleView.html?idxno=8883
         image: /assets/img/interviews/ceojournal.jpg
         type: interview
-        note: An interview on my advisory work with the AI Division of Korea's Ministry of Science and ICT.
+        note: About my advisory work with the AI Division of Korea's Ministry of Science and ICT.
 
       - date: 2025-08-07
         source: SKKU CSE
-        title: "Young Trilateral Leaders (YTL) Osaka Summit — Next-Generation U.S.–Japan–Korea Leaders Gather"
+        title: "Young Trilateral Leaders (YTL) Osaka Summit: Next-Generation U.S.–Japan–Korea Leaders Gather"
         title_original: "Young Trilateral Leaders (YTL) Osaka Summit — 한·미·일 차세대 리더들 한자리에"
-        description: Student report on participating in the Young Trilateral Leaders Osaka Summit for next-generation U.S.–Japan–Korea leaders.
+        description: Student report on the Osaka summit.
         url: https://skb.skku.edu/swuniv/Data.do?mode=view&articleNo=204421&article.offset=0&articleLimit=12
-        image: /assets/img/interviews/ytl_skku_cse.jpg
+        image: /assets/img/interviews/ytl_skku_cse_thumb.jpg
         type: interview
         note: A personal reflection I wrote on my experience at the 2025 YTL Summit.

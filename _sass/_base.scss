@@ -46,7 +46,7 @@
 // Serif reading typeface site-wide (Charter on Apple devices, Georgia on Windows,
 // the system serif elsewhere). Icon fonts and code blocks set their own family.
 body {
-  font-family: "Charter", "Bitstream Charter", "Georgia", "Crimson Pro", serif;
+  font-family: "Charter", "Bitstream Charter", "Georgia", "Crimson Pro", "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", "Batang", serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -716,6 +716,14 @@ ul.task-list input[type="checkbox"] {
 // Interviews page — press coverage & conversations
 // ---------------------------------------------------------------------------
 .interviews-page {
+  // secondary text a step darker than the site's light grey (#828282 is
+  // ~3.9:1 on white); this mix is ~7:1 and follows the theme in dark mode
+  --iv-muted: color-mix(in srgb, var(--global-text-color) 68%, var(--global-bg-color));
+
+  .collection-header .collection-intro {
+    color: var(--iv-muted);
+  }
+
   .interviews-list {
     list-style: none;
     margin: 0;
@@ -789,13 +797,21 @@ ul.task-list input[type="checkbox"] {
   }
 
   @media (max-width: 576px) {
+    padding: 0.85rem 0.85rem 0.85rem 1rem;
+
     &.interview-card--with-thumb {
-      flex-direction: column;
+      gap: 0.8rem;
     }
 
     .interview-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 9;
+      align-self: flex-start;
+      width: 84px;
+      min-height: 0;
+      aspect-ratio: 4 / 5;
+    }
+
+    .interview-title {
+      font-size: 0.95rem;
     }
   }
 
@@ -806,7 +822,7 @@ ul.task-list input[type="checkbox"] {
     gap: 0.4rem 0.6rem;
     margin-bottom: 0.4rem;
     font-size: 0.78rem;
-    color: var(--global-text-color-light);
+    color: var(--iv-muted, var(--global-text-color-light));
   }
 
   .interview-type {
@@ -820,7 +836,7 @@ ul.task-list input[type="checkbox"] {
 
     &.interview-type--article {
       color: var(--global-theme-color);
-      background-color: rgba(191, 87, 0, 0.1);
+      background-color: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
     }
 
     &.interview-type--interview {
@@ -830,21 +846,25 @@ ul.task-list input[type="checkbox"] {
 
     &.interview-type--art {
       color: var(--global-theme-color);
-      background-color: rgba(191, 87, 0, 0.1);
+      background-color: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
     }
   }
 
   .interview-source {
     font-weight: 600;
     color: var(--global-text-color);
+
+    // the separator travels with the source, so it never dangles at a line end
+    &::before {
+      content: "·";
+      margin-right: 0.6rem;
+      font-weight: 400;
+      color: var(--iv-muted, var(--global-text-color-light));
+    }
   }
 
   .interview-date {
-    &::after {
-      content: "·";
-      margin-left: 0.6rem;
-      color: var(--global-text-color-light);
-    }
+    color: inherit;
   }
 
   .interview-title {
@@ -861,31 +881,30 @@ ul.task-list input[type="checkbox"] {
   }
 
   .interview-title-original {
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     font-weight: 400;
-    line-height: 1.4;
-    color: var(--global-text-color-light);
-    opacity: 0.75;
-    margin: -0.1rem 0 0.35rem;
+    line-height: 1.45;
+    color: var(--iv-muted, var(--global-text-color-light));
+    margin: -0.1rem 0 0.4rem;
   }
 
   .interview-desc {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     line-height: 1.55;
-    color: var(--global-text-color-light);
+    color: var(--iv-muted, var(--global-text-color-light));
     margin: 0;
   }
 
   .interview-note {
-    font-size: 0.82rem;
+    font-size: 0.86rem;
     line-height: 1.5;
     font-style: italic;
-    color: var(--global-text-color-light);
-    margin: 0.5rem 0 0;
-    padding: 0.4rem 0.65rem;
-    border-radius: 4px;
-    background-color: var(--global-code-bg-color);
-    border-left: 2px solid var(--global-text-color-light);
+    color: var(--global-text-color);
+    margin: 0.55rem 0 0;
+    padding: 0.4rem 0.7rem;
+    border-radius: 0 4px 4px 0;
+    background-color: color-mix(in srgb, var(--global-theme-color) 6%, transparent);
+    border-left: 2px solid var(--global-theme-color);
   }
 
   .interview-link {
@@ -895,7 +914,6 @@ ul.task-list input[type="checkbox"] {
     font-weight: 500;
     color: var(--global-theme-color);
     text-decoration: none;
-    opacity: 0.85;
     transition: opacity 0.15s ease;
 
     i {
