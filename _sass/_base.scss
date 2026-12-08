@@ -521,7 +521,34 @@ ul.task-list input[type="checkbox"] {
 }
 
 // Projects teaser on the home page
+// Research projects carry the accent rail; hands-on / build projects use a
+// quieter grey rail so the two kinds read differently at a glance.
 .home-projects {
+  .project-kind {
+    margin-bottom: 0.1rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+  }
+
+  .project-item--build {
+    border-left-color: var(--global-divider-color) !important;
+
+    .project-kind {
+      color: var(--global-text-color-light);
+    }
+  }
+
+  .project-desc {
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
   .project-item {
     padding-left: 0.9rem;
     border-left: 2px solid var(--global-theme-color);
