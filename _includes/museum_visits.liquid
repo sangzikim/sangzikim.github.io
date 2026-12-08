@@ -10,7 +10,7 @@
 
   <ol class="mv-list">
     {% for v in mv.visits %}
-      <li class="mv-visit">
+      <li class="mv-visit" id="visit-{{ v.museum | slugify }}">
         <div class="mv-visit-head">
           <span class="mv-no">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
           <div class="mv-visit-titles">
@@ -175,6 +175,7 @@
     columns: 3 220px;
     column-gap: clamp(0.9rem, 1.8vw, 1.4rem);
   }
+  .museum-visits .mv-visit { scroll-margin-top: 116px; }
   .museum-visits .mv-photo {
     break-inside: avoid;
     margin: 0 0 clamp(0.9rem, 1.8vw, 1.4rem);
@@ -245,3 +246,29 @@
     .museum-visits .mv-photo:hover { transform: none; }
   }
 </style>
+
+<script>
+  // Deep links such as /art/#visit-art-institute-of-chicago: photos above the
+  // target have no fixed height and load after the jump, pushing it down. Load
+  // those photos right away and re-snap to the target as they arrive, until the
+  // visitor scrolls on their own.
+  (function () {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    var userMoved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true });
+    });
+    function snap() {
+      if (!userMoved) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    document.querySelectorAll('img').forEach(function (img) {
+      if (!(img.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+      img.loading = 'eager';
+      if (!img.complete) img.addEventListener('load', snap, { once: true });
+    });
+    window.addEventListener('load', snap);
+    requestAnimationFrame(snap);
+  })();
+</script>
