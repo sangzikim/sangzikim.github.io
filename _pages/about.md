@@ -31,7 +31,7 @@ latest_posts:
 
 Hi y'all! I'm **SangHo**.
 
-I am a visiting student at [the University of Texas at Austin](https://www.cs.utexas.edu/), advised by my wonderful Professors [Georgios Pavlakos](https://geopavlakos.github.io/), [Kristen Grauman](https://www.cs.utexas.edu/~grauman/), and my mentor [Dr. Evonne Ng](https://evonneng.github.io/).
+I am a visiting student at [the University of Texas at Austin](https://www.cs.utexas.edu/){: .wrap}, advised by my wonderful Professors [Georgios Pavlakos](https://geopavlakos.github.io/), [Kristen Grauman](https://www.cs.utexas.edu/~grauman/), and my mentor [Dr. Evonne Ng](https://evonneng.github.io/).
 
 My research question is: **How can social intelligence understand beyond the projected world and interact with individuals/environment in physical space, as humans do?**
 

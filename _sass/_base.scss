@@ -2046,9 +2046,24 @@ html.transition *:after {
 
 // Extra Markdown style (post Customization)
 .post {
-  // Home page bio text (_pages/about.md) — very slightly smaller than body copy.
+  // Home page bio text (_pages/about.md). Serif faces read small, so the bio is
+  // set a touch larger with airy leading; this also shortens the line length.
   .about-bio {
-    font-size: 0.95rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+
+    p {
+      text-wrap: pretty; // avoid lone words / ragged last lines
+    }
+
+    // keep names and short links on one line ("Dr. Evonne Ng", not "Dr. Evonne / Ng")
+    a {
+      white-space: nowrap;
+    }
+    // long link text (e.g. a full university name) may still wrap: {: .wrap}
+    a.wrap {
+      white-space: normal;
+    }
 
     // bold key phrases in the accent color: <strong class="hl">...</strong>
     .hl {
