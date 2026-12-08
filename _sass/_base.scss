@@ -694,43 +694,62 @@ body {
 }
 
 // Projects teaser on the home page
-// Research projects carry the accent rail; hands-on / build projects use a
-// quieter grey rail so the two kinds read differently at a glance.
+// An editorial index: each project gets a hairline above it and a numeral in
+// a narrow gutter (01, 02, 03); the small-caps kind line tells research from
+// build projects, so no coloured side rail is needed.
 .home-projects {
+  counter-reset: project;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  .project-item {
+    counter-increment: project;
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    padding: 1.05rem 0 1.15rem;
+    border-top: 1px solid var(--global-divider-color);
+
+    &::before {
+      content: counter(project, decimal-leading-zero);
+      grid-row: 1 / span 10;
+      padding-top: 0.05rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      color: var(--global-theme-color);
+    }
+
+    > * { grid-column: 2; }
+  }
+
   .project-kind {
-    margin-bottom: 0.1rem;
+    margin-bottom: 0.2rem;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 0.68rem;
+    font-size: 0.64rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--global-theme-color);
   }
 
   .project-item--build {
-    border-left-color: var(--global-divider-color) !important;
-
+    &::before,
     .project-kind {
       color: var(--global-text-color-light);
     }
   }
 
   .project-desc {
-    margin-top: 0.3rem;
+    margin-top: 0.35rem;
     font-size: 0.95rem;
     line-height: 1.55;
     text-wrap: pretty;
   }
 
-  .project-item {
-    padding-left: 0.9rem;
-    border-left: 2px solid var(--global-theme-color);
-    margin-bottom: 1.15rem;
-  }
-
   .project-title {
-    font-weight: 600;
-    font-size: 1.05rem;
+    font-weight: 700;
+    font-size: 1.08rem;
     line-height: 1.35;
   }
 
@@ -742,6 +761,10 @@ body {
     strong {
       color: var(--global-text-color);
     }
+  }
+
+  @media (max-width: 576px) {
+    .project-item { grid-template-columns: 2.1rem 1fr; }
   }
 }
 
@@ -862,33 +885,27 @@ body {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 0.9rem;
+    border-bottom: 1px solid var(--global-divider-color);
   }
 }
 
+// each press item is a row between hairlines, like a magazine contents page
 .interview-card {
   position: relative;
-  padding: 1rem 1.1rem 1rem 1.25rem;
-  border: 1px solid var(--global-divider-color);
-  border-left: 3px solid var(--global-theme-color);
-  border-radius: 6px;
-  background-color: var(--global-card-bg-color);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    border-color 0.15s ease;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--global-divider-color);
+
+  .interviews-section &:first-child {
+    border-top: 0;
+  }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-
     .interview-title a {
       color: var(--global-theme-color);
     }
 
-    .interview-link {
-      opacity: 1;
+    .interview-link i {
+      transform: translate(2px, -2px);
     }
 
     .interview-thumb img {
@@ -913,7 +930,7 @@ body {
     width: 132px;
     min-height: 100px;
     overflow: hidden;
-    border-radius: 5px;
+    border-radius: 2px;
     background-color: var(--global-divider-color);
 
     img {
@@ -931,7 +948,7 @@ body {
   }
 
   @media (max-width: 576px) {
-    padding: 0.85rem 0.85rem 0.85rem 1rem;
+    padding: 1rem 0;
 
     &.interview-card--with-thumb {
       gap: 0.8rem;
@@ -959,28 +976,17 @@ body {
     color: var(--iv-muted, var(--global-text-color-light));
   }
 
+  // type as a small-caps word, not a pill
   .interview-type {
-    display: inline-block;
-    padding: 0.08rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-
-    &.interview-type--article {
-      color: var(--global-theme-color);
-      background-color: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
-    }
+    color: var(--global-theme-color);
 
     &.interview-type--interview {
       color: var(--global-text-color);
-      background-color: var(--global-divider-color);
-    }
-
-    &.interview-type--art {
-      color: var(--global-theme-color);
-      background-color: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
     }
   }
 
@@ -1029,16 +1035,19 @@ body {
     margin: 0;
   }
 
+  // a personal aside, set in italic after a short dash
   .interview-note {
-    font-size: 0.86rem;
+    font-size: 0.9rem;
     line-height: 1.5;
     font-style: italic;
     color: var(--global-text-color);
-    margin: 0.55rem 0 0;
-    padding: 0.4rem 0.7rem;
-    border-radius: 0 4px 4px 0;
-    background-color: color-mix(in srgb, var(--global-theme-color) 6%, transparent);
-    border-left: 2px solid var(--global-theme-color);
+    margin: 0.5rem 0 0;
+
+    &::before {
+      content: "\2014\2002";
+      font-style: normal;
+      color: var(--global-theme-color);
+    }
   }
 
   .interview-link {
@@ -1053,6 +1062,7 @@ body {
     i {
       font-size: 0.72rem;
       margin-left: 0.15rem;
+      transition: transform 0.2s ease;
     }
 
     &:hover {
@@ -1148,31 +1158,42 @@ body {
 // About page — prose + photo story stream
 // ---------------------------------------------------------------------------
 .about-page {
+  // TL;DR set like a journal abstract: a strong rule on top, a hairline
+  // below, the opening "TL;DR" as a run-in small-caps head, and the closing
+  // line set apart in italic.
   .about-life-lead {
-    margin: 0 0 2rem;
-    padding: 1.15rem 1.25rem;
-    border-left: 3px solid var(--global-theme-color);
-    border-radius: 0 6px 6px 0;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--global-theme-color) 6%, transparent) 0%,
-      transparent 100%
-    );
+    margin: 0 0 2.4rem;
+    padding: 1.15rem 0 1.25rem;
+    border-top: 2px solid var(--global-text-color);
+    border-bottom: 1px solid var(--global-divider-color);
 
     p {
-      margin: 0 0 0.75rem;
-      font-size: 1rem;
+      margin: 0 0 0.8rem;
+      font-size: 1.02rem;
       line-height: 1.75;
       color: var(--global-text-color);
+      text-wrap: pretty;
 
       &:last-child {
-        margin-bottom: 0;
+        margin: 1.1rem 0 0;
+        font-size: 1.12rem;
+        font-style: italic;
       }
     }
 
     // the serif face has no 500/600 weight, so ask for real bold
     strong {
       font-weight: 700;
+    }
+
+    p:first-child > strong:first-child {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--global-theme-color);
     }
   }
 
@@ -2483,26 +2504,71 @@ html.transition *:after {
       color: inherit;
     }
 
-    // the research question, set apart from the prose as its own quote
+    // the research question as an editorial pull-quote: the label is set into a
+    // hairline rule, the question hangs from an oversized quotation mark, and a
+    // short closing rule ends it. No tinted box, no side bar.
     .bio-rq {
-      margin: 0.2rem 0 1rem;
-      padding: 0.65rem 1rem 0.75rem;
-      border-left: 3px solid var(--global-theme-color);
-      border-radius: 0 6px 6px 0;
-      background: linear-gradient(90deg, color-mix(in srgb, var(--global-theme-color) 8%, transparent), transparent);
+      position: relative;
+      margin: 1.4rem 0 1.5rem;
+      padding: 0 0 1.1rem 1.9rem;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 1.9rem;
+        bottom: 0;
+        width: 2.5rem;
+        height: 1px;
+        background: var(--global-text-color);
+      }
 
       .rq-label {
-        display: block;
-        margin: 0 0 0.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0 0 0.55rem -1.9rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 0.64rem;
+        letter-spacing: 0.16em;
+        color: var(--global-text-color);
+
+        &::after {
+          content: "";
+          flex: 1;
+          height: 1px;
+          background: var(--global-divider-color);
+        }
       }
 
       p {
+        position: relative;
         margin: 0;
-        font-size: 1.08rem;
+        font-size: 1.32rem;
         font-style: italic;
-        font-weight: 700;
-        line-height: 1.5;
+        font-weight: 400;
+        line-height: 1.38;
+        letter-spacing: -0.005em;
+        color: var(--global-text-color);
         text-wrap: balance;
+
+        &::before {
+          content: "\201C";
+          position: absolute;
+          left: -1.9rem;
+          top: -0.12em;
+          font-size: 3.1rem;
+          font-style: normal;
+          line-height: 1;
+          color: var(--global-theme-color);
+        }
+      }
+
+      @media (max-width: 576px) {
+        padding-left: 1.4rem;
+        &::after { left: 1.4rem; }
+        .rq-label { margin-left: -1.4rem; }
+        p { font-size: 1.15rem; }
+        p::before { left: -1.45rem; font-size: 2.6rem; }
       }
     }
 
