@@ -64,24 +64,14 @@
     max-width: 1180px;
     margin: 1.5rem auto 2rem;
     padding: clamp(1.6rem, 4vw, 3.4rem) clamp(1.1rem, 4vw, 3.2rem) clamp(2rem, 4vw, 3.4rem);
-    background:
-      radial-gradient(120% 90% at 50% -10%, var(--wi-paper) 0%, var(--wi-paper-2) 100%);
-    border: 1px solid var(--wi-line);
-    border-radius: 6px;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, var(--wi-shadow);
+    /* no paper mat: the plates sit straight on the page's ambient background */
+    background: none;
     color: var(--wi-ink);
     font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     overflow: hidden;
   }
   /* faint deckled frame line inside the mat */
-  .wildlife-illustration::before {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border: 1px solid var(--wi-line);
-    border-radius: 3px;
-    pointer-events: none;
-  }
+  .wildlife-illustration::before { content: none; }
 
   /* ---------- header ---------- */
   .wildlife-illustration .wi-head {

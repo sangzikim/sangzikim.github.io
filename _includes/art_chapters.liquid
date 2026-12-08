@@ -33,17 +33,20 @@
     justify-content: center;
     margin: 0 auto 1.6rem;
     padding: 0.5rem 0;
-    /* fade the page through behind the floating tabs */
-    background: linear-gradient(var(--global-bg-color, #fff) 62%, transparent);
+    pointer-events: none; /* only the pill itself takes clicks */
   }
+  /* frosted-glass pill: readable over content scrolling beneath it, no paper */
   .art-chapters-inner {
     display: inline-flex;
     gap: 0.3rem;
     padding: 0.32rem;
-    background: #f6f1e4;
-    border: 1px solid rgba(52, 48, 42, 0.16);
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border: 1px solid rgba(52, 48, 42, 0.1);
     border-radius: 999px;
-    box-shadow: 0 10px 26px -16px rgba(43, 37, 26, 0.5);
+    box-shadow: 0 10px 26px -18px rgba(43, 37, 26, 0.45);
     font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   }
   .art-chip {

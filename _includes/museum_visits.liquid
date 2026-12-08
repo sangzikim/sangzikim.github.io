@@ -75,22 +75,13 @@
     max-width: 1180px;
     margin: 2.4rem auto 2rem;
     padding: clamp(1.6rem, 4vw, 3.4rem) clamp(1.1rem, 4vw, 3.2rem) clamp(2rem, 4vw, 3.4rem);
-    background: radial-gradient(120% 90% at 50% -10%, var(--mv-paper) 0%, var(--mv-paper-2) 100%);
-    border: 1px solid var(--mv-line);
-    border-radius: 6px;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, var(--mv-shadow);
+    /* no paper mat: the prints sit straight on the page's ambient background */
+    background: none;
     color: var(--mv-ink);
     font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     overflow: hidden;
   }
-  .museum-visits::before {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border: 1px solid var(--mv-line);
-    border-radius: 3px;
-    pointer-events: none;
-  }
+  .museum-visits::before { content: none; }
 
   /* ---------- header ---------- */
   .museum-visits .mv-head {
