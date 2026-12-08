@@ -46,6 +46,7 @@ layout: default
                     include figure.liquid loading="eager" path=profile_hover_image2_path class=profile_image_class sizes=sizes alt=page.profile.hover_image2
                     cache_bust=true
                   %}
+                  {% if page.profile.mesh_button %}<img class="profile-mesh" src="{{ page.profile.hover_image2 | replace_first: '/', '/mesh/' | prepend: '/assets/img/' | relative_url }}" alt="" aria-hidden="true" loading="lazy">{% endif %}
                 </div>
               {% endif %}
               <div class="profile-card" data-pos="{% if page.profile.hover_image2 %}1{% else %}1{% endif %}">
@@ -53,14 +54,28 @@ layout: default
                   include figure.liquid loading="eager" path=profile_hover_image_path class=profile_image_class sizes=sizes alt=page.profile.hover_image
                   cache_bust=true
                 %}
+                {% if page.profile.mesh_button %}<img class="profile-mesh" src="{{ page.profile.hover_image | replace_first: '/', '/mesh/' | prepend: '/assets/img/' | relative_url }}" alt="" aria-hidden="true" loading="lazy">{% endif %}
               </div>
               <div class="profile-card" data-pos="0">
                 {%
                   include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
                   cache_bust=true
                 %}
+                {% if page.profile.mesh_button %}<img class="profile-mesh" src="{{ page.profile.image | replace_first: '/', '/mesh/' | prepend: '/assets/img/' | relative_url }}" alt="" aria-hidden="true" loading="lazy">{% endif %}
               </div>
             </div>
+            {% if page.profile.mesh_button %}
+              <button
+                type="button"
+                class="profile-mesh-toggle"
+                aria-pressed="false"
+                data-label-on="I work on something like this!"
+                data-label-off="Back to the photos"
+              >
+                <i class="fa-solid fa-person-rays" aria-hidden="true"></i>
+                <span class="profile-mesh-label">I work on something like this!</span>
+              </button>
+            {% endif %}
             <script>
               document.addEventListener('DOMContentLoaded', function () {
                 var stack = document.querySelector('.profile-card-stack');
@@ -89,6 +104,33 @@ layout: default
                 function endDealing() { stack.classList.remove('is-dealing'); }
                 setTimeout(endDealing, 1500);
                 stack.addEventListener('pointerdown', endDealing, { once: true });
+
+                // "I work on something like this!": lift the stack away, swap in the
+                // versions with the 4DHumans SMPL mesh, and set the new prints down.
+                var meshBtn = document.querySelector('.profile-mesh-toggle');
+                if (meshBtn) {
+                  var meshLabel = meshBtn.querySelector('.profile-mesh-label');
+                  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  meshBtn.addEventListener('click', function () {
+                    if (stack.dataset.swapping === 'true') return;
+                    stack.dataset.swapping = 'true';
+                    var on = !stack.classList.contains('show-mesh');
+                    endDealing();
+                    stack.classList.add('is-lifting');
+                    setTimeout(function () {
+                      stack.classList.toggle('show-mesh', on);
+                      stack.classList.remove('is-lifting');
+                      void stack.offsetWidth;
+                      stack.classList.add('is-dealing');
+                      meshBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                      meshLabel.textContent = on ? meshBtn.dataset.labelOff : meshBtn.dataset.labelOn;
+                      setTimeout(function () {
+                        endDealing();
+                        stack.dataset.swapping = 'false';
+                      }, reduceMotion ? 0 : 1450);
+                    }, reduceMotion ? 0 : 260);
+                  });
+                }
 
                 var suppressClickUntil = 0;
 

@@ -11,6 +11,7 @@ profile:
   hover_image: front_page/profile.jpg
   hover_image2: front_page/robots.jpg
   image_circular: false # crops the image to make it circular
+  mesh_button: true # button under the photos swaps in 4DHumans SMPL-mesh versions (assets/img/front_page/mesh/)
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 projects_home: true # includes a Projects section below Publications
@@ -33,7 +34,12 @@ Hi y'all! I'm **SangHo**.
 
 I am a visiting student at [the University of Texas at Austin](https://www.cs.utexas.edu/){: .wrap}, advised by my wonderful professors, [Georgios Pavlakos](https://geopavlakos.github.io/) and [Kristen Grauman](https://www.cs.utexas.edu/~grauman/), and mentored by [Dr. Evonne Ng](https://evonneng.github.io/).
 
-My research is driven by the question: **how can intelligent machines read the room, both verbally and nonverbally, like social animals?** Working in <span class="area">Computer Vision</span> and <span class="area">Multimodal Learning</span>, I combine large multimodal models (LMMs) with explicit 3D/4D representations of people and scenes to <strong class="hl">model how people interact with one another and with their physical surroundings</strong>.
+<div class="bio-rq">
+  <span class="rq-label">My research question</span>
+  <p>How can intelligent machines read the room, both verbally and nonverbally, like social animals?</p>
+</div>
+
+Working in <span class="area">Computer Vision</span> and <span class="area">Multimodal Learning</span>, I combine large multimodal models (LMMs) with explicit 3D/4D representations of people and scenes to <strong class="hl">model how people interact with one another and with their physical surroundings</strong>.
 
 I am also a senior undergraduate in Computer Science, Artificial Intelligence, and International Relations at [Sungkyunkwan University](https://www.skku.edu/eng/).
 Along the way, I have been fortunate to work with Professors [Sangmin Lee](https://sites.google.com/view/sangmin-lee/home), [Jaepil Heo](https://sites.google.com/site/jaepilheo), and [Hyojin Sung](https://codelab.snu.ac.kr/people).

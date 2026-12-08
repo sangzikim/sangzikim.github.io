@@ -42,6 +42,10 @@
   scroll-margin-top: 80px;
 }
 
+@keyframes stack-lift-away {
+  to { opacity: 0; transform: translateY(-14px) scale(1.02); }
+}
+
 @keyframes stack-set-down {
   from { opacity: 0; transform: translateY(-18px) scale(1.03); }
 }
@@ -375,10 +379,74 @@ body {
     }
   }
 
+  // swap to the SMPL-mesh prints: the stack lifts away before the new set lands
+  .profile-card-stack.is-lifting {
+    animation: stack-lift-away 0.26s ease-in forwards;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .profile-card-stack.is-dealing,
-    .profile-card-stack.is-dealing .profile-card {
+    .profile-card-stack.is-dealing .profile-card,
+    .profile-card-stack.is-lifting {
       animation: none !important;
+    }
+  }
+
+  // mesh version of each photo, layered over it with the same framing
+  .profile-card .profile-mesh {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .profile-card-stack.show-mesh .profile-mesh {
+    opacity: 1;
+  }
+
+  .profile-mesh-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 auto 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 999px;
+    background: var(--global-bg-color);
+    color: var(--global-theme-color);
+    font-family: inherit;
+    font-size: 0.86rem;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+    i {
+      font-size: 0.95em;
+    }
+
+    span {
+      color: inherit;
+    }
+
+    &:hover {
+      background: color-mix(in srgb, var(--global-theme-color) 10%, var(--global-bg-color));
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 2px;
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--global-theme-color);
+      color: #fff;
     }
   }
 
@@ -2406,6 +2474,29 @@ html.transition *:after {
     // the serif face has no 500/600 weight, so plain <strong> asks for real bold
     strong {
       font-weight: 700;
+    }
+
+    // the research question, set apart from the prose as its own quote
+    .bio-rq {
+      margin: 0.2rem 0 1rem;
+      padding: 0.65rem 1rem 0.75rem;
+      border-left: 3px solid var(--global-theme-color);
+      border-radius: 0 6px 6px 0;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--global-theme-color) 8%, transparent), transparent);
+
+      .rq-label {
+        display: block;
+        margin: 0 0 0.25rem;
+      }
+
+      p {
+        margin: 0;
+        font-size: 1.08rem;
+        font-style: italic;
+        font-weight: 700;
+        line-height: 1.5;
+        text-wrap: balance;
+      }
     }
 
     // bold key phrases in the accent color: <strong class="hl">...</strong>
