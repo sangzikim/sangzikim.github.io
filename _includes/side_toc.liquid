@@ -1,0 +1,215 @@
+<!--
+  Side index ("On this page"), shared by Home and Journey.
+  Markup lives on each page:
+    <nav class="side-toc" data-column=".post" style="--toc-width: 8rem">
+      <p class="side-toc-label">On this page</p>
+      <div class="side-toc-track">
+        <span class="side-toc-rail"><span class="side-toc-fill"></span></span>
+        <ol class="side-toc-list">
+          <li><a href="#id" data-target="id"><span class="side-toc-dot"></span>
+              [<span class="side-toc-era">…</span>]<span class="side-toc-title">…</span></a></li>
+  The index sits just right of the text column (data-column) and only appears
+  when the margin there is wide enough, so it never covers the text and is
+  absent on tablets and phones. It follows the reader, marks the current
+  section, fills a progress line, and scrolls smoothly to a section on click.
+-->
+<style>
+  .side-toc {
+    display: none;
+    position: fixed;
+    top: 128px;
+    width: var(--toc-width, 10rem);
+    z-index: 5;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .side-toc.is-placed { display: block; }
+  .side-toc.is-placed.is-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .side-toc-label {
+    margin: 0 0 0.7rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+  }
+
+  .side-toc-track { position: relative; }
+
+  /* the vertical rail between the first and last dot, and its progress fill */
+  .side-toc-rail {
+    position: absolute;
+    left: 4px;
+    top: var(--rail-top, 8px);
+    height: var(--rail-height, 0px);
+    width: 1px;
+    background: var(--global-divider-color);
+  }
+  .side-toc-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: var(--fill, 0px);
+    background: var(--global-theme-color);
+    transition: height 0.15s linear;
+  }
+
+  .side-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .side-toc-list li + li { margin-top: 0.85rem; }
+
+  .side-toc-list a {
+    position: relative;
+    display: block;
+    padding-left: 1.15rem;
+    color: var(--global-text-color-light);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+  .side-toc-list a:hover {
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+
+  .side-toc-dot {
+    position: absolute;
+    left: 0;
+    top: 0.32rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--global-bg-color);
+    border: 1px solid var(--global-divider-color);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .side-toc-era {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: inherit; /* the site styles every span; follow the link colour */
+  }
+  .side-toc-title {
+    display: block;
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: inherit;
+  }
+
+  .side-toc-list a.is-past .side-toc-dot { border-color: var(--global-theme-color); }
+  .side-toc-list a.is-active { color: var(--global-text-color); }
+  .side-toc-list a.is-active .side-toc-era { color: var(--global-theme-color); }
+  .side-toc-list a.is-active .side-toc-title { font-weight: 700; }
+  .side-toc-list a.is-active .side-toc-dot {
+    background: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    transform: scale(1.15);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .side-toc, .side-toc-fill, .side-toc-list a, .side-toc-dot { transition: none; }
+  }
+</style>
+
+<script>
+  (function () {
+    function init() {
+      var toc = document.querySelector('.side-toc');
+      if (!toc) return;
+      var column = document.querySelector(toc.dataset.column || '.post');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var track = toc.querySelector('.side-toc-track');
+      var links = Array.prototype.slice.call(toc.querySelectorAll('a[data-target]'));
+      var targets = links.map(function (a) { return document.getElementById(a.dataset.target); });
+      if (!column || targets.some(function (t) { return !t; })) return;
+      var dots = links.map(function (a) { return a.querySelector('.side-toc-dot'); });
+      var GAP = 24, EDGE = 16;
+      var dotY = [];
+
+      // place the index right of the text column, or hide it if it won't fit
+      function place() {
+        var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        var width = (parseFloat(getComputedStyle(toc).getPropertyValue('--toc-width')) || 10) * rem;
+        var right = column.getBoundingClientRect().right;
+        var fits = right + GAP + width + EDGE <= document.documentElement.clientWidth;
+        toc.classList.toggle('is-placed', fits);
+        if (fits) toc.style.left = Math.round(right + GAP) + 'px';
+        return fits;
+      }
+
+      function measureDots() {
+        var base = track.getBoundingClientRect().top;
+        dotY = dots.map(function (d) {
+          var r = d.getBoundingClientRect();
+          return r.top + r.height / 2 - base;
+        });
+        track.style.setProperty('--rail-top', dotY[0] + 'px');
+        track.style.setProperty('--rail-height', (dotY[dotY.length - 1] - dotY[0]) + 'px');
+      }
+
+      function update() {
+        if (!toc.classList.contains('is-placed')) return;
+        var line = window.innerHeight * 0.35; // "reading line"
+        var tops = targets.map(function (t) { return t.getBoundingClientRect().top; });
+        var active = 0;
+        tops.forEach(function (top, i) { if (top <= line) active = i; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = targets.length - 1;
+        links.forEach(function (a, i) {
+          a.classList.toggle('is-active', i === active);
+          a.classList.toggle('is-past', i < active);
+          if (i === active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        });
+        var frac = 0;
+        if (active < targets.length - 1) {
+          frac = (line - tops[active]) / Math.max(1, tops[active + 1] - tops[active]);
+          frac = Math.max(0, Math.min(1, frac));
+        }
+        var y = active < dotY.length - 1 ? dotY[active] + frac * (dotY[active + 1] - dotY[active]) : dotY[dotY.length - 1];
+        track.style.setProperty('--fill', Math.max(0, y - dotY[0]) + 'px');
+        var last = targets[targets.length - 1].getBoundingClientRect();
+        toc.classList.toggle('is-visible', tops[0] < window.innerHeight * 0.85 && last.bottom > window.innerHeight * 0.25);
+      }
+
+      function relayout() {
+        if (place()) { measureDots(); update(); }
+      }
+
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; update(); });
+      }, { passive: true });
+      window.addEventListener('resize', relayout);
+      window.addEventListener('load', relayout);
+
+      links.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          targets[i].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          history.replaceState(null, '', '#' + a.dataset.target);
+        });
+      });
+
+      relayout();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>

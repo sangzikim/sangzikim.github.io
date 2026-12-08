@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
+  <header class="post-header" id="intro">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
         <span class="name-text"><span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}</span>
@@ -160,7 +160,7 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2 class="about-section-heading">
+      <h2 class="about-section-heading" id="publications">
         Publications
       </h2>
       {% include selected_papers.liquid %}
@@ -168,7 +168,7 @@ layout: default
 
     <!-- Projects -->
     {% if page.projects_home %}
-      <h2 class="about-section-heading">
+      <h2 class="about-section-heading" id="projects">
         Projects
         <span class="coming-soon">(Coming Soon!)</span>
       </h2>
@@ -177,7 +177,7 @@ layout: default
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
-      <h2 class="about-section-heading">
+      <h2 class="about-section-heading" id="news">
         News
       </h2>
       {% include news.liquid limit=true %}
@@ -185,7 +185,7 @@ layout: default
 
     <!-- Scholarships & Honors -->
     {% if page.honors_home %}
-      <h2 class="about-section-heading">Scholarships &amp; Honors</h2>
+      <h2 class="about-section-heading" id="honors">Scholarships &amp; Honors</h2>
       {% include honors_home.liquid %}
     {% endif %}
 
@@ -209,4 +209,21 @@ layout: default
       {% include newsletter.liquid center=true %}
     {% endif %}
   </article>
+
+  <nav class="side-toc" aria-label="On this page" data-column=".post" style="--toc-width: 7rem">
+    <p class="side-toc-label">On this page</p>
+    <div class="side-toc-track">
+      <span class="side-toc-rail" aria-hidden="true"><span class="side-toc-fill"></span></span>
+      <ol class="side-toc-list">
+        <li><a href="#intro" data-target="intro"><span class="side-toc-dot" aria-hidden="true"></span><span class="side-toc-title">Intro</span></a></li>
+        {% if page.selected_papers %}<li><a href="#publications" data-target="publications"><span class="side-toc-dot" aria-hidden="true"></span><span class="side-toc-title">Publications</span></a></li>{% endif %}
+        {% if page.projects_home %}<li><a href="#projects" data-target="projects"><span class="side-toc-dot" aria-hidden="true"></span><span class="side-toc-title">Projects</span></a></li>{% endif %}
+        {% if page.announcements and page.announcements.enabled %}<li><a href="#news" data-target="news"><span class="side-toc-dot" aria-hidden="true"></span><span class="side-toc-title">News</span></a></li>{% endif %}
+        {% if page.honors_home %}<li><a href="#honors" data-target="honors"><span class="side-toc-dot" aria-hidden="true"></span><span class="side-toc-title">Honors</span></a></li>{% endif %}
+        {% if page.public_service_home %}<li><a href="#public-service" data-target="public-service"><span class="side-toc-dot" aria-hidden="true"></span><span class="side-toc-title">Public Service</span></a></li>{% endif %}
+      </ol>
+    </div>
+  </nav>
 </div>
+
+{% include side_toc.liquid %}

@@ -37,7 +37,8 @@
 }
 
 // in-page anchors (e.g. #public-service) land clear of the fixed navbar
-.about-section-heading {
+.about-section-heading,
+.post-header {
   scroll-margin-top: 80px;
 }
 
