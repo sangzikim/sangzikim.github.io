@@ -937,7 +937,7 @@ ul.task-list input[type="checkbox"] {
     border-radius: 0 6px 6px 0;
     background: linear-gradient(
       90deg,
-      rgba(191, 87, 0, 0.06) 0%,
+      color-mix(in srgb, var(--global-theme-color) 6%, transparent) 0%,
       transparent 100%
     );
 
@@ -951,6 +951,15 @@ ul.task-list input[type="checkbox"] {
         margin-bottom: 0;
       }
     }
+
+    // the serif face has no 500/600 weight, so ask for real bold
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  .about-life-prose strong {
+    font-weight: 700;
   }
 
   .about-life-timeline {

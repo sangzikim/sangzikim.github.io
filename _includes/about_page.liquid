@@ -29,7 +29,7 @@
       </div>
 
       {% if about_page.life_intro.size > 0 %}
-        <div class="about-life-lead">
+        <div class="about-life-lead" id="tldr">
           {% for paragraph in about_page.life_intro %}
             <p>{{ paragraph }}</p>
           {% endfor %}
@@ -88,6 +88,26 @@
       {% endif %}
     </section>
   {% endfor %}
+  {% if about_page.life_chapters.size > 0 %}
+    <!-- Desktop-only side index: follows the reader, marks the current chapter,
+         and scrolls smoothly to a chapter on click. Hidden when the margin is
+         too narrow to hold it (tablets, phones). -->
+    <nav class="about-toc" aria-label="On this page">
+      <p class="about-toc-label">On this page</p>
+      <div class="about-toc-track">
+        <span class="about-toc-rail" aria-hidden="true"><span class="about-toc-fill"></span></span>
+        <ol class="about-toc-list">
+        {% if about_page.life_intro.size > 0 %}
+          <li><a href="#tldr" data-target="tldr"><span class="about-toc-dot" aria-hidden="true"></span><span class="about-toc-era">TL;DR</span><span class="about-toc-title">Why a PhD</span></a></li>
+        {% endif %}
+        {% for chapter in about_page.life_chapters %}
+          {% assign toc_era = chapter.era | split: '(' | last | remove: ')' | strip %}
+          <li><a href="#{{ chapter.id }}" data-target="{{ chapter.id }}"><span class="about-toc-dot" aria-hidden="true"></span><span class="about-toc-era">{{ toc_era }}</span><span class="about-toc-title">{{ chapter.title }}</span></a></li>
+        {% endfor %}
+        </ol>
+      </div>
+    </nav>
+  {% endif %}
 </div>
 
 <script>
@@ -121,5 +141,221 @@
       block.addEventListener('transitionend', done);
       setTimeout(done, 450);
     });
+  })();
+</script>
+
+<style>
+  .about-life-lead,
+  .about-life-chapter {
+    scroll-margin-top: 84px; /* clear the fixed navbar when jumped to */
+  }
+
+  .about-toc {
+    display: none;
+  }
+
+  @media (min-width: 1250px) {
+    .about-toc {
+      display: block;
+      position: fixed;
+      top: 128px;
+      left: calc(50% + 26rem + 1.75rem); /* just right of the 52rem text column */
+      width: 10.5rem;
+      z-index: 5;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .about-toc.is-visible {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+  }
+
+  .about-toc-label {
+    margin: 0 0 0.7rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+  }
+
+  .about-toc-track {
+    position: relative;
+  }
+
+  .about-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* the vertical rail between the first and last dot, and its progress fill */
+  .about-toc-rail {
+    position: absolute;
+    left: 4px;
+    top: var(--rail-top, 8px);
+    height: var(--rail-height, 0px);
+    width: 1px;
+    background: var(--global-divider-color);
+  }
+  .about-toc-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: var(--fill, 0px);
+    background: var(--global-theme-color);
+    transition: height 0.15s linear;
+  }
+
+  .about-toc-list li + li {
+    margin-top: 0.85rem;
+  }
+
+  .about-toc-list a {
+    position: relative;
+    display: block;
+    padding-left: 1.15rem;
+    color: var(--global-text-color-light);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+  .about-toc-list a:hover {
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+
+  .about-toc-dot {
+    position: absolute;
+    left: 0;
+    top: 0.32rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--global-bg-color);
+    border: 1px solid var(--global-divider-color);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .about-toc-era {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: inherit; /* the site styles every span; follow the link colour */
+  }
+
+  .about-toc-title {
+    display: block;
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: inherit;
+  }
+
+  .about-toc-list a.is-past .about-toc-dot {
+    border-color: var(--global-theme-color);
+  }
+  .about-toc-list a.is-active {
+    color: var(--global-text-color);
+  }
+  .about-toc-list a.is-active .about-toc-era {
+    color: var(--global-theme-color);
+  }
+  .about-toc-list a.is-active .about-toc-title {
+    font-weight: 700;
+  }
+  .about-toc-list a.is-active .about-toc-dot {
+    background: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    transform: scale(1.15);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-toc,
+    .about-toc-fill,
+    .about-toc-list a,
+    .about-toc-dot {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var toc = document.querySelector('.about-toc');
+    if (!toc) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var list = toc.querySelector('.about-toc-track');
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a[data-target]'));
+    var targets = links.map(function (a) { return document.getElementById(a.dataset.target); });
+    if (targets.some(function (t) { return !t; })) return;
+    var dots = links.map(function (a) { return a.querySelector('.about-toc-dot'); });
+    var dotY = [];
+
+    function measureDots() {
+      var base = list.getBoundingClientRect().top;
+      dotY = dots.map(function (d) {
+        var r = d.getBoundingClientRect();
+        return r.top + r.height / 2 - base;
+      });
+      list.style.setProperty('--rail-top', dotY[0] + 'px');
+      list.style.setProperty('--rail-height', (dotY[dotY.length - 1] - dotY[0]) + 'px');
+    }
+
+    function update() {
+      if (getComputedStyle(toc).display === 'none') return;
+      var line = window.innerHeight * 0.35; // "reading line"
+      var tops = targets.map(function (t) { return t.getBoundingClientRect().top; });
+      var active = 0;
+      tops.forEach(function (top, i) { if (top <= line) active = i; });
+      // at the very bottom of the page the last chapter is the current one
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = targets.length - 1;
+      links.forEach(function (a, i) {
+        a.classList.toggle('is-active', i === active);
+        a.classList.toggle('is-past', i < active);
+        if (i === active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      // progress fill: from the active dot toward the next, by how far the
+      // reading line has travelled through the active chapter
+      var frac = 0;
+      if (active < targets.length - 1) {
+        frac = (line - tops[active]) / Math.max(1, tops[active + 1] - tops[active]);
+        frac = Math.max(0, Math.min(1, frac));
+      }
+      var y = active < dotY.length - 1 ? dotY[active] + frac * (dotY[active + 1] - dotY[active]) : dotY[dotY.length - 1];
+      list.style.setProperty('--fill', Math.max(0, y - dotY[0]) + 'px');
+      // show the index only while the timeline is on screen
+      var last = targets[targets.length - 1].getBoundingClientRect();
+      toc.classList.toggle('is-visible', tops[0] < window.innerHeight * 0.85 && last.bottom > window.innerHeight * 0.25);
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }
+
+    links.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        targets[i].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + a.dataset.target);
+      });
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { measureDots(); update(); });
+    window.addEventListener('load', function () { measureDots(); update(); });
+    measureDots();
+    update();
   })();
 </script>

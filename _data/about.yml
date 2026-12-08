@@ -11,7 +11,8 @@ sections:
 life_intro:
   - "<strong>TL;DR: Why I want to pursue a PhD.</strong> Unlike many CS students, I spent much of my sophomore year in the public sector, working on technology policy and diplomacy. I believed that shaping the institutions around emerging technologies was a meaningful way to influence how AI affects society."
   - "Over time, however, I became aware of <strong>a gap between high-level discussions and the realities of technological development</strong>. In a field moving this fast, trying to steer its direction without understanding its current state left too much of the picture missing."
-  - "That realization brought me back to research. I came to believe that the most fundamental way to contribute to both society and the field is <strong>to engage directly with the technology itself and help build what comes next</strong>. That is why I want to pursue a PhD."
+  - "That realization brought me back to research. I came to believe that the most fundamental way to contribute to both society and the field is <strong>to engage directly with the technology itself and help build what comes next</strong>."
+  - "That is why I want to pursue a PhD."
 
 life_chapters:
   - id: exploring
