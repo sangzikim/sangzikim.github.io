@@ -37,8 +37,8 @@ My research question is: **How can social intelligence understand beyond the pro
 
 <p class="research-question-casual"><span class="rq-casual-label">In simpler words:</span> How can intelligent machines read the room both verbally and nonverbally like social animals?</p>
 
-Thus, my research interests lie in <span class="area">Computer Vision</span> and <span class="area">Multimodal Learning</span>, with a focus on <strong class="hl">modeling everyday human activities</strong>.
-In particular, I use modern <strong class="hl">3D/4D approaches</strong> to model and analyze interactions to better understand human behaviors.
+Thus, my research interests lie in <span class="area">Computer Vision</span> and <span class="area">Multimodal Learning</span>, with a focus on <strong class="hl">modeling everyday human interactions in 3D space</strong>.
+In particular, I combine large multimodal models with explicit 3D/4D representations of people and scenes to understand how people interact with one another and with their surroundings.
 
 I am currently a senior undergraduate in Computer Science, Artificial Intelligence, and International Relations at [Sungkyunkwan University](https://www.skku.edu/eng/).
 I am thankful to have worked with Professors [Sangmin Lee](https://sites.google.com/view/sangmin-lee/home), [Jaepil Heo](https://sites.google.com/site/jaepilheo), and [Hyojin Sung](https://codelab.snu.ac.kr/people).
