@@ -15,10 +15,10 @@
 <div class="film-look" aria-hidden="true">
   <div class="film-blobs">
     <span class="film-blob film-blob--sky"></span>
-    <span class="film-blob film-blob--pink"></span>
-    <span class="film-blob film-blob--butter"></span>
-    <span class="film-blob film-blob--lavender"></span>
     <span class="film-blob film-blob--mint"></span>
+    <span class="film-blob film-blob--lavender"></span>
+    <span class="film-blob film-blob--butter"></span>
+    <span class="film-blob film-blob--pink"></span>
   </div>
   <div class="film-vignette"></div>
   <div class="film-grain"></div>
@@ -71,14 +71,16 @@
     border-radius: 50%;
     will-change: transform;
   }
-  .film-blob--sky      { left: -18vmax; top: -22vmax;   background: radial-gradient(circle, rgba(220, 240, 255, 0.6), transparent 66%); animation: blob-a 29s ease-in-out infinite alternate; }
-  .film-blob--pink     { right: -20vmax; top: -18vmax;  background: radial-gradient(circle, rgba(255, 230, 241, 0.55), transparent 66%);  animation: blob-b 34s ease-in-out infinite alternate; }
-  .film-blob--butter   { left: -16vmax; bottom: -24vmax; background: radial-gradient(circle, rgba(255, 247, 218, 0.6), transparent 66%); animation: blob-c 31s ease-in-out infinite alternate; }
-  .film-blob--lavender { right: 8vmax; top: 30%;        background: radial-gradient(circle, rgba(240, 236, 255, 0.5), transparent 66%);  animation: blob-d 38s ease-in-out infinite alternate; }
+  /* warm light from above (butter yellow, pink), cool shade below (sky, mint),
+     lavender drifting between them */
+  .film-blob--butter   { left: -18vmax; top: -22vmax;    background: radial-gradient(circle, rgba(255, 244, 210, 0.66), transparent 66%); animation: blob-a 29s ease-in-out infinite alternate; }
+  .film-blob--pink     { right: -20vmax; top: -18vmax;   background: radial-gradient(circle, rgba(255, 228, 236, 0.58), transparent 66%); animation: blob-b 34s ease-in-out infinite alternate; }
+  .film-blob--sky      { left: -16vmax; bottom: -24vmax; background: radial-gradient(circle, rgba(220, 240, 255, 0.6), transparent 66%);  animation: blob-c 31s ease-in-out infinite alternate; }
+  .film-blob--lavender { right: 8vmax; top: 34%;         background: radial-gradient(circle, rgba(240, 236, 255, 0.5), transparent 66%);  animation: blob-d 38s ease-in-out infinite alternate; }
   .film-blob--mint     { right: -22vmax; bottom: -22vmax; background: radial-gradient(circle, rgba(226, 250, 242, 0.55), transparent 66%); animation: blob-e 42s ease-in-out infinite alternate; }
-  @keyframes blob-a { 0% { transform: translate(0, 0) scale(1); }    50% { transform: translate(14vmax, 8vmax) scale(1.12); }   100% { transform: translate(6vmax, 18vmax) scale(0.94); } }
+  @keyframes blob-a { 0% { transform: translate(0, 0) scale(1); }    50% { transform: translate(14vmax, 5vmax) scale(1.12); }   100% { transform: translate(22vmax, 9vmax) scale(0.96); } }
   @keyframes blob-b { 0% { transform: translate(0, 0) scale(1); }    50% { transform: translate(-12vmax, 12vmax) scale(0.92); } 100% { transform: translate(-20vmax, 4vmax) scale(1.1); } }
-  @keyframes blob-c { 0% { transform: translate(0, 0) scale(1.05); } 50% { transform: translate(16vmax, -10vmax) scale(0.95); } 100% { transform: translate(8vmax, -4vmax) scale(1.12); } }
+  @keyframes blob-c { 0% { transform: translate(0, 0) scale(1.05); } 50% { transform: translate(16vmax, -6vmax) scale(0.95); } 100% { transform: translate(26vmax, -2vmax) scale(1.1); } }
   @keyframes blob-d { 0% { transform: translate(0, 0) scale(0.9); }  50% { transform: translate(-18vmax, -10vmax) scale(1.1); } 100% { transform: translate(-6vmax, 10vmax) scale(1); } }
   @keyframes blob-e { 0% { transform: translate(0, 0) scale(1); }    50% { transform: translate(-14vmax, -14vmax) scale(1.08); } 100% { transform: translate(-4vmax, -20vmax) scale(0.94); } }
 
