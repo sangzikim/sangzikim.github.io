@@ -7,9 +7,9 @@ kicker: Travel notebook · 2025–2026
 title: Gallery & Museum Visits
 intro: >
   I love wandering museums and galleries, so over the past year I kept a
-  little logbook of the ones I visited — nine collections across the States,
-  pinned by the coordinates where each photo was taken. My favorite painter
-  is Claude Monet — I especially admire his Impressionist style.
+  small logbook of the nine collections I visited across the United States,
+  each pinned to the coordinates where I took the photo. Claude Monet is my
+  favorite painter, and Impressionism is the style I keep coming back to.
 footnote: >
   Attributions are noted from memory and gallery labels; dates are the day of
   the visit. Coordinates come from each photo's location tag.
@@ -20,32 +20,34 @@ visits:
     date: 2025-07-31
     coords: 34.0544, −118.2507
     note: >
-      Contemporary and Pop under Diller Scofidio + Renfro's honeycomb “veil.”
+      Contemporary and Pop art beneath Diller Scofidio + Renfro's honeycomb
+      “veil.”
     photos:
       - image: /assets/img/art_gal/museum/broad-basquiat.jpg
         artist: Jean-Michel Basquiat
         title: Untitled
       - image: /assets/img/art_gal/museum/broad-contemporary.jpg
-        caption: Under “the veil” — the third-floor galleries
+        caption: The third-floor galleries under “the veil”
 
   - museum: The Getty Center
     city: Los Angeles, CA
     date: 2025-08-05
     coords: 34.0780, −118.4741
     note: >
-      Travertine pavilions on a hill above the city — Old Masters and gardens.
+      Travertine pavilions on a hilltop above Los Angeles, with European Old
+      Masters inside and gardens outside.
     photos:
       - image: /assets/img/art_gal/museum/getty-batoni.jpg
         artist: Pompeo Batoni
-        title: Portrait of John Talbot (center)
+        title: Portrait of John Talbot, later 1st Earl Talbot (1773)
 
   - museum: Art Institute of Chicago
     city: Chicago, IL
     date: 2025-10-05
     coords: 41.8796, −87.6237
     note: >
-      An Impressionist pilgrimage — Monet, Seurat, Van Gogh and Caillebotte
-      all in one afternoon.
+      An afternoon of Impressionism and Post-Impressionism, with Monet,
+      Seurat, Van Gogh, and Caillebotte in a single visit.
     photos:
       - image: /assets/img/art_gal/museum/aic-monet-waterlilies.jpg
         artist: Claude Monet
@@ -71,7 +73,8 @@ visits:
     date: 2025-12-18
     coords: 40.7614, −73.9776
     note: >
-      A modernist roll-call — from a starry night to a single field of blue.
+      Modern art from Van Gogh's The Starry Night and Matisse's Dance (I) to
+      a single field of Yves Klein blue.
     photos:
       - image: /assets/img/art_gal/museum/moma-vangogh-starrynight.jpg
         artist: Vincent van Gogh
@@ -113,8 +116,8 @@ visits:
     date: 2026-01-17
     coords: 42.3394, −71.0942
     note: >
-      The Monet motherlode — five of his paintings in a single wing — plus a
-      Sargent-domed rotunda and a lime-green tower of glass.
+      Five Monet paintings in one wing, plus John Singer Sargent's rotunda
+      murals and Dale Chihuly's Lime Green Icicle Tower.
     photos:
       - image: /assets/img/art_gal/museum/mfa-monet-japonaise.jpg
         artist: Claude Monet
@@ -141,17 +144,17 @@ visits:
         artist: Dale Chihuly
         title: Lime Green Icicle Tower
       - image: /assets/img/art_gal/museum/mfa-sargent-rotunda.jpg
-        caption: The Rotunda — John Singer Sargent murals
+        caption: John Singer Sargent's murals in the Rotunda
       - image: /assets/img/art_gal/museum/mfa-street-photography.jpg
-        caption: “Faces in the Crowd” — street photography
+        caption: '“Faces in the Crowd: Street Photography” exhibition'
 
   - museum: Isabella Stewart Gardner Museum
     city: Boston, MA
     date: 2026-01-21
     coords: 42.3381, −71.0992
     note: >
-      Isabella's Venetian palazzo, built around a courtyard that blooms all
-      year behind Gothic glass.
+      Isabella's Venetian-style palazzo, built around a glass-roofed
+      courtyard garden that blooms all year.
     photos:
       - image: /assets/img/art_gal/museum/gardner-courtyard.jpg
         caption: The glass-roofed courtyard garden
@@ -163,22 +166,23 @@ visits:
     date: 2026-03-21
     coords: 38.8913, −77.0261
     note: >
-      A detour from art into deep time — the great rotunda, a totem hall, and
-      the origins of us.
+      A detour from art to natural history: the rotunda elephant, a
+      Northwest Coast totem pole, and the Hall of Human Origins.
     photos:
       - image: /assets/img/art_gal/museum/nmnh-rotunda.jpg
         caption: The Rotunda & the Fénykövi elephant
       - image: /assets/img/art_gal/museum/nmnh-totem.jpg
         caption: Northwest Coast totem pole
       - image: /assets/img/art_gal/museum/nmnh-human-origins.jpg
-        caption: Hall of Human Origins — Homo erectus
+        caption: Homo erectus in the Hall of Human Origins
 
   - museum: George Peabody Library
     city: Baltimore, MD
     date: 2026-03-23
     coords: 39.2977, −76.6156
     note: >
-      Not a museum, but too beautiful to skip — a cathedral made of books.
+      Not an art museum, but worth a stop for its atrium, where five tiers
+      of cast-iron balconies rise to a skylight.
     photos:
       - image: /assets/img/art_gal/museum/peabody-library.jpg
         caption: The “Cathedral of Books” atrium
