@@ -6,9 +6,10 @@
      yellow, lavender, mint) billowing slowly past each other, visible film
      grain, a gentle vignette, and "crackle": dust specks, hairs and the odd
      scratch flickering like old film in a projector.
-  2. Page changes: a camera shutter. Two black blades snap shut in a blink
-     with a flash, and snap open on the next page while a faint warm light leak
-     burns off.
+  2. Page changes, chosen with `film_transition` in _config.yml:
+     - burn (default): a soft warm light leak / film burn flares across in a
+       moment and burns off on the next page (no white flash, capped strength).
+     - shutter: two black blades snap shut with a golden flash and snap open.
   Visitors who ask for reduced motion get the still texture only.
 -->
 <div class="film-look" aria-hidden="true">
@@ -25,7 +26,12 @@
 </div>
 <!-- scratches stay crisp everywhere, so they sit outside the masked layer -->
 <canvas class="film-scratches" aria-hidden="true"></canvas>
-<div class="film-shutter" aria-hidden="true">
+{% assign film_mode = site.film_transition | default: 'burn' %}
+<div class="film-shutter film-shutter--{{ film_mode }}"
+     data-exit="{% if film_mode == 'shutter' %}110{% else %}230{% endif %}"
+     data-enter="{% if film_mode == 'shutter' %}650{% else %}650{% endif %}"
+     aria-hidden="true">
+  <div class="film-burn"></div>
   <div class="film-leak"></div>
   <div class="film-blade film-blade--top"></div>
   <div class="film-blade film-blade--bottom"></div>
@@ -157,9 +163,9 @@
   }
 
   /* leaving: snap shut (~0.1 s) */
-  .film-shutter.is-closing .film-blade { animation: blade-shut 0.1s cubic-bezier(.7, 0, 1, .6) forwards; }
-  .film-shutter.is-closing .film-flash { animation: flash-click 0.12s ease-out forwards; }
-  .film-shutter.is-closing .film-leak  { animation: leak-flare 0.11s ease-out forwards; }
+  .film-shutter--shutter.is-closing .film-blade { animation: blade-shut 0.1s cubic-bezier(.7, 0, 1, .6) forwards; }
+  .film-shutter--shutter.is-closing .film-flash { animation: flash-click 0.12s ease-out forwards; }
+  .film-shutter--shutter.is-closing .film-leak  { animation: leak-flare 0.11s ease-out forwards; }
   @keyframes leak-flare {
     from { opacity: 0; transform: translateX(-12%) skewX(-8deg); }
     to   { opacity: 0.75; transform: translateX(0) skewX(-8deg); }
@@ -172,17 +178,48 @@
   }
 
   /* arriving: shut, then snap open with a click of light */
-  html.film-entering .film-blade { transform: translateY(0); }
-  html.film-entering .film-leak { opacity: 0.75; transform: translateX(0) skewX(-8deg); }
-  .film-shutter.is-opening .film-blade--top    { animation: blade-open-top 0.13s cubic-bezier(0, .4, .3, 1) 0.04s both; }
-  .film-shutter.is-opening .film-blade--bottom { animation: blade-open-bottom 0.13s cubic-bezier(0, .4, .3, 1) 0.04s both; }
-  .film-shutter.is-opening .film-flash { animation: flash-click 0.18s ease-out both; }
-  .film-shutter.is-opening .film-leak  { animation: leak-off 0.6s ease-out both; }
+  html.film-entering .film-shutter--shutter .film-blade { transform: translateY(0); }
+  html.film-entering .film-shutter--shutter .film-leak { opacity: 0.75; transform: translateX(0) skewX(-8deg); }
+  .film-shutter--shutter.is-opening .film-blade--top    { animation: blade-open-top 0.13s cubic-bezier(0, .4, .3, 1) 0.04s both; }
+  .film-shutter--shutter.is-opening .film-blade--bottom { animation: blade-open-bottom 0.13s cubic-bezier(0, .4, .3, 1) 0.04s both; }
+  .film-shutter--shutter.is-opening .film-flash { animation: flash-click 0.18s ease-out both; }
+  .film-shutter--shutter.is-opening .film-leak  { animation: leak-off 0.6s ease-out both; }
   @keyframes blade-open-top    { from { transform: translateY(0); } to { transform: translateY(-101%); } }
   @keyframes blade-open-bottom { from { transform: translateY(0); } to { transform: translateY(101%); } }
   @keyframes leak-off {
     from { opacity: 0.75; transform: translateX(0) skewX(-8deg); }
     to   { opacity: 0; transform: translateX(30%) skewX(-8deg); }
+  }
+
+  /* ---- burn mode: a soft warm light leak flares across and burns off ---- */
+  .film-shutter--shutter .film-burn { display: none; }
+  .film-shutter--burn .film-blade,
+  .film-shutter--burn .film-leak,
+  .film-shutter--burn .film-flash { display: none; }
+
+  .film-burn {
+    position: absolute;
+    inset: -35% -45%;
+    opacity: 0;
+    background:
+      radial-gradient(28% 38% at 34% 46%, rgba(255, 238, 196, 0.9), transparent 70%),
+      radial-gradient(36% 48% at 52% 50%, rgba(255, 178, 92, 0.8), transparent 72%),
+      radial-gradient(44% 58% at 70% 56%, rgba(232, 92, 46, 0.6), transparent 75%),
+      linear-gradient(100deg, transparent 12%, rgba(255, 150, 70, 0.45) 40%, rgba(255, 210, 140, 0.5) 55%, transparent 86%);
+    filter: blur(30px) saturate(1.1);
+  }
+  /* leaving (~0.24 s): the flare sweeps in from the left */
+  .film-shutter--burn.is-closing .film-burn { animation: burn-flare 0.24s cubic-bezier(.3, 0, .6, 1) forwards; }
+  @keyframes burn-flare {
+    from { opacity: 0; transform: translateX(-28%) scale(1.05); }
+    to   { opacity: 0.85; transform: translateX(0) scale(1.12); }
+  }
+  /* arriving: start mid-flare, then burn off to the right */
+  html.film-entering .film-shutter--burn .film-burn { opacity: 0.85; transform: translateX(0) scale(1.12); }
+  .film-shutter--burn.is-opening .film-burn { animation: burn-off 0.55s cubic-bezier(.2, .6, .3, 1) both; }
+  @keyframes burn-off {
+    from { opacity: 0.85; transform: translateX(0) scale(1.12); }
+    to   { opacity: 0; transform: translateX(26%) scale(1.2); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -266,7 +303,7 @@
       shutter.classList.remove('is-closing');
       shutter.classList.add('is-active', 'is-opening');
       root.classList.remove('film-entering');
-      setTimeout(function () { shutter.classList.remove('is-active', 'is-opening'); }, 650);
+      setTimeout(function () { shutter.classList.remove('is-active', 'is-opening'); }, +shutter.dataset.enter || 650);
     }
     requestAnimationFrame(function () { requestAnimationFrame(open); });
 
@@ -288,7 +325,7 @@
       e.preventDefault();
       try { sessionStorage.setItem('film-enter', '1'); } catch (err) {}
       shutter.classList.add('is-active', 'is-closing');
-      setTimeout(function () { location.href = url.href; }, 110);
+      setTimeout(function () { location.href = url.href; }, +shutter.dataset.exit || 200);
     });
   })();
 </script>

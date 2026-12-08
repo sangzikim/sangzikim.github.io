@@ -13,6 +13,17 @@
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
     {% endif %}
     {% include head.liquid %}
+    {% comment %}
+      Warm the cache with the other main pages (those in the navbar), so moving
+      between them is near-instant. Chromium uses speculation rules; other
+      browsers get a plain prefetch hint. Only the HTML is fetched.
+    {% endcomment %}
+    {% capture prefetch_urls %}{{ '/' | relative_url }}{% for p in site.pages %}{% if p.nav and p.permalink and p.cv_pdf == nil and p.permalink != page.permalink %}|{{ p.permalink | relative_url }}{% endif %}{% endfor %}{% endcapture %}
+    {% assign prefetch_list = prefetch_urls | split: '|' | uniq %}
+    <script type="speculationrules">
+      {"prefetch": [{"urls": [{% for u in prefetch_list %}{% unless u == page.url %}"{{ u }}"{% unless forloop.last %}, {% endunless %}{% endunless %}{% endfor %}], "eagerness": "eager"}]}
+    </script>
+    {% for u in prefetch_list %}{% unless u == page.url %}<link rel="prefetch" href="{{ u }}">{% endunless %}{% endfor %}
     <script>
       // Browsers without cross-page view transitions get a short fade-in instead
       // (see "Page transitions" in _base.scss).

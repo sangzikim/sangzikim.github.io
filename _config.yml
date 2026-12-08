@@ -47,9 +47,11 @@ footer_fixed: true
 search_enabled: false
 
 # Film look: faint animated film grain + warm glow behind everything, and an
-# iris / light-leak "film camera" transition between pages (_includes/film_look.liquid).
+# "film camera" transition between pages (_includes/film_look.liquid).
 # Set to false to return to the plain site (git tag pre-film-look = state before).
 film_look: true
+# Page transition when film_look is on: burn (soft light leak) or shutter (camera shutter)
+film_transition: burn
 socials_in_search: true
 posts_in_search: true
 bib_search: true
