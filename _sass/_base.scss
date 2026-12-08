@@ -224,9 +224,11 @@ ul.task-list input[type="checkbox"] {
       -webkit-user-drag: none; // no image drag ghost
       -webkit-touch-callout: none; // no iOS long-press image menu
     }
-    // extra space so rotated/translated back cards don't clip into text
+    // extra space so rotated/translated back cards don't clip into text.
+    // The 7deg back card dips ~12.4% of this column's width below the front
+    // card, so reserve that (plus breathing room) under the float.
     margin-right: 18px;
-    margin-bottom: 10px;
+    margin-bottom: calc(12.5% + 22px);
 
     // mobile: shrink the stack and keep every card on screen.
     // With front-card width W (aspect 1320x2346), the 7deg back card reaches

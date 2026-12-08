@@ -43,7 +43,7 @@ In particular, I combine large multimodal models with explicit 3D/4D representat
 I am currently a senior undergraduate in Computer Science, Artificial Intelligence, and International Relations at [Sungkyunkwan University](https://www.skku.edu/eng/).
 I am thankful to have worked with Professors [Sangmin Lee](https://sites.google.com/view/sangmin-lee/home), [Jaepil Heo](https://sites.google.com/site/jaepilheo), and [Hyojin Sung](https://codelab.snu.ac.kr/people).
 
-Outside research, I enjoy photography and [film-making](https://youtu.be/YnsKKiO44rY?si=Ly2PCL523DVuw9U0), listening to the radio, and excavating fancy new coffee shops. I also try to do volunteering and service in the public sector as much as possible, including governmental roles in policymaking and 300+ hours of volunteering!
+Outside research, I love wandering into the Romantic music of Tchaikovsky and the Impressionist canvases of [Claude Monet](/art/#chapter-museums). When I'm not in the lab, you can usually find me chasing light behind a camera, [making films](https://youtu.be/YnsKKiO44rY?si=Ly2PCL523DVuw9U0), or excavating new coffee shops. I also try to give back through public service, from policy advisory roles in government to 300+ hours of volunteering.
 
 I am proud to be the <span class="area">founder of SKKAI</span>, the first multidisciplinary AI society at SKKU, where I have led <strong class="hl">more than 100 students</strong> and mentored 8 teams that won <strong class="hl">9 ministerial awards</strong> and the <strong class="hl">SKKU Presidential Medal</strong> during our first year.
 
