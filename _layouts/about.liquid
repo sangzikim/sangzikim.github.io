@@ -38,7 +38,7 @@ layout: default
             {% if page.profile.hover_image2 %}
               {% assign profile_hover_image2_path = page.profile.hover_image2 | prepend: 'assets/img/' %}
             {% endif %}
-            <div class="profile-card-stack" aria-label="Profile image">
+            <div class="profile-card-stack is-dealing" aria-label="Profile image">
               {% if page.profile.hover_image2 %}
                 <div class="profile-card" data-pos="2">
                   {%
@@ -81,6 +81,13 @@ layout: default
                     stack.dataset.animating = 'false';
                   }, 680);
                 }
+
+                // Entrance: the stack is set down, then the back photos fan out
+                // (.is-dealing in _base.scss). Drop the class once it has played
+                // so clicking or swiping through photos never replays it.
+                function endDealing() { stack.classList.remove('is-dealing'); }
+                setTimeout(endDealing, 1500);
+                stack.addEventListener('pointerdown', endDealing, { once: true });
 
                 var suppressClickUntil = 0;
 

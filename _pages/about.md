@@ -31,14 +31,14 @@ latest_posts:
 
 Hi y'all! I'm **SangHo**.
 
-I am a visiting student at [the University of Texas at Austin](https://www.cs.utexas.edu/){: .wrap}, advised by my wonderful Professors [Georgios Pavlakos](https://geopavlakos.github.io/), [Kristen Grauman](https://www.cs.utexas.edu/~grauman/), and my mentor [Dr. Evonne Ng](https://evonneng.github.io/).
+I am a visiting student at [the University of Texas at Austin](https://www.cs.utexas.edu/){: .wrap}, advised by my wonderful professors, [Georgios Pavlakos](https://geopavlakos.github.io/) and [Kristen Grauman](https://www.cs.utexas.edu/~grauman/), and mentored by [Dr. Evonne Ng](https://evonneng.github.io/).
 
-My research question is: **How can social intelligence understand beyond the projected world and interact with individuals/environment in physical space, as humans do?**
+My research question is: **How can socially intelligent machines understand people beyond the image plane and interact with them and their surroundings in the physical world, as humans do?**
 
-<p class="research-question-casual"><span class="rq-casual-label">In simpler words:</span> How can intelligent machines read the room both verbally and nonverbally like social animals?</p>
+<p class="research-question-casual"><span class="rq-casual-label">In simpler words:</span> How can intelligent machines read the room both verbally and nonverbally, like social animals?</p>
 
 Thus, my research interests lie in <span class="area">Computer Vision</span> and <span class="area">Multimodal Learning</span>, with a focus on <strong class="hl">modeling everyday human interactions in 3D space</strong>.
-In particular, I combine large multimodal models with explicit 3D/4D representations of people and scenes to understand how people interact with one another and with their surroundings.
+In particular, I combine LMMs with explicit 3D/4D representations of people and scenes to understand how people interact with one another and with their surroundings.
 
 I am currently a senior undergraduate in Computer Science, Artificial Intelligence, and International Relations at [Sungkyunkwan University](https://www.skku.edu/eng/).
 I am thankful to have worked with Professors [Sangmin Lee](https://sites.google.com/view/sangmin-lee/home), [Jaepil Heo](https://sites.google.com/site/jaepilheo), and [Hyojin Sung](https://codelab.snu.ac.kr/people).

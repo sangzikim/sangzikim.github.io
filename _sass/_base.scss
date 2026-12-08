@@ -42,6 +42,16 @@
   scroll-margin-top: 80px;
 }
 
+@keyframes stack-set-down {
+  from { opacity: 0; transform: translateY(-18px) scale(1.03); }
+}
+
+// "from" only: each card animates from lying squarely under the front photo to
+// its own resting rotation
+@keyframes card-fan-out {
+  from { transform: rotate(0deg) translate(0, 0); }
+}
+
 // Typography
 
 // Serif reading typeface site-wide (Charter on Apple devices, Georgia on Windows,
@@ -349,6 +359,27 @@ ul.task-list input[type="checkbox"] {
 
     figure, picture { height: 100%; }
     img { height: 100%; object-fit: cover; object-position: center top; }
+  }
+
+  // Entrance on page load: the whole stack is set down like a small pile of
+  // prints, then the two back photos fan out into their resting angles.
+  .profile-card-stack.is-dealing {
+    animation: stack-set-down 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+    .profile-card[data-pos="1"] {
+      animation: card-fan-out 0.75s cubic-bezier(0.34, 1.25, 0.64, 1) 0.4s both;
+    }
+
+    .profile-card[data-pos="2"] {
+      animation: card-fan-out 0.8s cubic-bezier(0.34, 1.25, 0.64, 1) 0.52s both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .profile-card-stack.is-dealing,
+    .profile-card-stack.is-dealing .profile-card {
+      animation: none !important;
+    }
   }
 
   .more-info {
