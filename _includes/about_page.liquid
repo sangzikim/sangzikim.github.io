@@ -98,7 +98,7 @@
         <span class="side-toc-rail" aria-hidden="true"><span class="side-toc-fill"></span></span>
         <ol class="side-toc-list">
         {% if about_page.life_intro.size > 0 %}
-          <li><a href="#tldr" data-target="tldr"><span class="side-toc-dot" aria-hidden="true"></span><span class="side-toc-era">TL;DR</span><span class="side-toc-title">Why a PhD</span></a></li>
+          <li><a href="#tldr" data-target="tldr"><span class="side-toc-dot" aria-hidden="true"></span><span class="side-toc-era">TL;DR</span><span class="side-toc-title">Why I want to pursue a PhD</span></a></li>
         {% endif %}
         {% for chapter in about_page.life_chapters %}
           {% assign toc_era = chapter.era | split: '(' | last | remove: ')' | strip %}
