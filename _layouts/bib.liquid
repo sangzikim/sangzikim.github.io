@@ -283,6 +283,12 @@
         <a href="{{ entry.code }}" class="pub-link">[code]</a>
       {% endif %}
     </div>
+    {% if entry.rq %}
+      <div class="project-rq pub-rq">
+        <span class="rq-label">Research question</span>
+        {{ entry.rq }}
+      </div>
+    {% endif %}
     {% if site.enable_publication_badges %}
       {% assign entry_has_altmetric_badge = false %}
       {% if entry.altmetric and entry.altmetric != 'false' %}

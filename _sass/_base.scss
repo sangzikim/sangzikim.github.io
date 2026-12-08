@@ -357,7 +357,7 @@ ul.task-list input[type="checkbox"] {
 
 .about-section-heading {
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 700;
   margin-top: 2.25rem;
 
   // Lighter, non-bold qualifier next to a section title, e.g. "(Coming Soon!)"
@@ -459,24 +459,25 @@ ul.task-list input[type="checkbox"] {
       color: var(--global-text-color);
     }
   }
+}
 
-  .project-rq {
-    margin-top: 0.3rem;
-    font-size: 0.95rem;
-    font-style: italic;
-    line-height: 1.45;
-  }
+// "Research question" line, shared by home project cards and publication entries
+.project-rq {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.45;
+}
 
-  .rq-label {
-    display: inline-block;
-    margin-right: 0.4rem;
-    font-style: normal;
-    font-weight: 600;
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--global-theme-color);
-  }
+.rq-label {
+  display: inline-block;
+  margin-right: 0.4rem;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
 }
 
 // ---------------------------------------------------------------------------
@@ -1811,7 +1812,7 @@ footer.sticky-bottom {
       }
 
       .title {
-        font-weight: bolder;
+        font-weight: 700;
 
         .pub-title-link {
           color: inherit;
