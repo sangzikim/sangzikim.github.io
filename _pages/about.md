@@ -36,7 +36,7 @@ I am a visiting student at [the University of Texas at Austin](https://www.cs.ut
 
 <div class="bio-rq">
   <span class="rq-label">My research question</span>
-  <p>How can intelligent machines read the room,<br>both verbally and nonverbally, like social animals?</p>
+  <p>How can intelligent machines read the room<br>through multimodal, spatial, and physical cues, like social animals?</p>
 </div>
 
 Working in <span class="area">Computer Vision</span> and <span class="area">Multimodal Learning</span>, I combine large multimodal models (LMMs) with explicit 3D/4D representations of people and scenes to <strong class="hl">model how people interact with one another and with their physical surroundings</strong>.
