@@ -60,7 +60,7 @@
     </button>
   </div>
 
-  <p class="art-shelf-credit">Cover painting: Claude Monet, <em>Bridge over a Pond of Water Lilies</em> (1899), The Metropolitan Museum of Art.</p>
+  <p class="art-shelf-credit">Cover painting: Claude Monet, <em>Bridge over a Pond of Water Lilies</em> (1899), <span class="art-shelf-nowrap">The Metropolitan Museum of Art.</span></p>
 </section>
 
 <style>
@@ -266,7 +266,9 @@
     max-width: 34rem;
     font-size: 0.76rem;
     color: var(--global-text-color-light);
+    text-wrap: balance; /* no lone last word */
   }
+  .art-shelf-nowrap { white-space: nowrap; color: inherit; }
 
   /* the opened chapter (or the shelf, when returning) settles in */
   .art-book-enter { animation: art-book-enter 0.55s cubic-bezier(.2,.7,.2,1) both; }

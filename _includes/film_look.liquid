@@ -123,10 +123,20 @@
     left: 0;
     right: 0;
     height: 50.5%;
-    background: #0c0a08;
   }
-  .film-blade--top    { top: 0;    transform: translateY(-101%); box-shadow: 0 2px 0 rgba(255, 210, 160, 0.25); }
-  .film-blade--bottom { bottom: 0; transform: translateY(101%);  box-shadow: 0 -2px 0 rgba(255, 210, 160, 0.25); }
+  /* dark blades whose closing edges glow amber, like light catching the leaves */
+  .film-blade--top {
+    top: 0;
+    transform: translateY(-101%);
+    background: linear-gradient(180deg, #0c0a08 0%, #160c06 62%, #5a2208 88%, #d9701f 100%);
+    box-shadow: 0 6px 22px 4px rgba(255, 150, 50, 0.55);
+  }
+  .film-blade--bottom {
+    bottom: 0;
+    transform: translateY(101%);
+    background: linear-gradient(0deg, #0c0a08 0%, #160c06 62%, #5a2208 88%, #d9701f 100%);
+    box-shadow: 0 -6px 22px 4px rgba(255, 150, 50, 0.55);
+  }
 
   /* a faint warm leak that burns off as the next page opens */
   .film-leak {
@@ -142,13 +152,18 @@
   .film-flash {
     position: absolute;
     inset: 0;
-    background: #fff6e8;
+    background: radial-gradient(ellipse at 50% 50%, #ffe7a8 0%, #ffbf66 60%, #ff9a3c 100%);
     opacity: 0;
   }
 
   /* leaving: snap shut (~0.1 s) */
   .film-shutter.is-closing .film-blade { animation: blade-shut 0.1s cubic-bezier(.7, 0, 1, .6) forwards; }
   .film-shutter.is-closing .film-flash { animation: flash-click 0.12s ease-out forwards; }
+  .film-shutter.is-closing .film-leak  { animation: leak-flare 0.11s ease-out forwards; }
+  @keyframes leak-flare {
+    from { opacity: 0; transform: translateX(-12%) skewX(-8deg); }
+    to   { opacity: 0.75; transform: translateX(0) skewX(-8deg); }
+  }
   @keyframes blade-shut { to { transform: translateY(0); } }
   @keyframes flash-click {
     0%   { opacity: 0; }
@@ -158,6 +173,7 @@
 
   /* arriving: shut, then snap open with a click of light */
   html.film-entering .film-blade { transform: translateY(0); }
+  html.film-entering .film-leak { opacity: 0.75; transform: translateX(0) skewX(-8deg); }
   .film-shutter.is-opening .film-blade--top    { animation: blade-open-top 0.13s cubic-bezier(0, .4, .3, 1) 0.04s both; }
   .film-shutter.is-opening .film-blade--bottom { animation: blade-open-bottom 0.13s cubic-bezier(0, .4, .3, 1) 0.04s both; }
   .film-shutter.is-opening .film-flash { animation: flash-click 0.18s ease-out both; }
@@ -165,7 +181,7 @@
   @keyframes blade-open-top    { from { transform: translateY(0); } to { transform: translateY(-101%); } }
   @keyframes blade-open-bottom { from { transform: translateY(0); } to { transform: translateY(101%); } }
   @keyframes leak-off {
-    from { opacity: 0.55; transform: translateX(0) skewX(-8deg); }
+    from { opacity: 0.75; transform: translateX(0) skewX(-8deg); }
     to   { opacity: 0; transform: translateX(30%) skewX(-8deg); }
   }
 
