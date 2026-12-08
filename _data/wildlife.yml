@@ -11,19 +11,19 @@ intro: >
   of naturalist plates. Each card pairs an illustration with where I found it
   and the meaning traditionally attached to the bloom.
 footnote: >
-  Floriography — the “language of flowers” — is symbolic and cultural rather
-  than scientific, and its meanings vary by region and source.
+  Flower meanings (floriography) come from cultural tradition rather than
+  botany, and they vary by region and source.
 
 items:
   - common: Indian Blanket
     also: Firewheel
     sci: Gaillardia pulchella
     type: Native wildflower
-    location: Austin, Texas — riverside trail
+    location: Austin, Texas · riverside trail
     meaning: Courage · resilience · warm love
     note: >
-      A signature Texas native, its two-tone rays burning from red centers out
-      to yellow tips — a whole prairie in a single flower.
+      A signature Texas native. Its two-tone rays run from deep red near the
+      center to yellow at the tips.
     image: /assets/img/art/wildlife/indian-blanket.png
 
   - common: Mexican Marigold
@@ -33,8 +33,8 @@ items:
     location: Austin, Texas
     meaning: Passion · creativity · remembrance
     note: >
-      Ruffled, densely layered orange blooms over finely divided leaves;
-      native to Mexico and Central America and grown the world over.
+      Ruffled, densely layered orange blooms over finely divided leaves. Native
+      to Mexico and Central America, it is now grown worldwide.
     image: /assets/img/art/wildlife/mexican-marigold.png
 
   - common: Yellow Bells
@@ -44,8 +44,8 @@ items:
     location: Austin, Texas
     meaning: Hope · joy
     note: >
-      Clusters of bright yellow trumpets carried above toothed leaves; utterly
-      unbothered by heat and drought.
+      Clusters of bright yellow, trumpet-shaped flowers held above toothed
+      leaves. It keeps blooming through Texas heat and drought.
     image: /assets/img/art/wildlife/yellow-bells.png
 
   - common: Red Yucca
@@ -54,8 +54,8 @@ items:
     location: Austin, Texas
     meaning: Strength · endurance
     note: >
-      Long flower spikes rise from grassy clumps, opening a slow procession of
-      coral-pink tubular blooms — a hummingbird favorite.
+      Tall flower spikes rise from grassy clumps and open their coral-pink
+      tubular blooms a few at a time. Hummingbirds visit them often.
     image: /assets/img/art/wildlife/red-yucca.png
 
   - common: Common Lantana
@@ -64,8 +64,8 @@ items:
     location: Austin, Texas
     meaning: Rigor · change
     note: >
-      A single cluster mixes yellow, white, and pink and shifts color as it
-      matures — a living magnet for butterflies and bees.
+      Each cluster mixes yellow, white, and pink florets, which change color as
+      they mature. Butterflies and bees visit it all day.
     image: /assets/img/art/wildlife/lantana.png
 
   - common: Pride of Barbados
@@ -75,8 +75,8 @@ items:
     location: Austin, Texas
     meaning: Splendor · pride
     note: >
-      Ruffled orange-and-yellow petals with impossibly long red stamens that
-      arc outward like a drawn bow.
+      Ruffled orange-and-yellow petals with long red stamens that extend well
+      beyond the flower.
     image: /assets/img/art/wildlife/pride-of-barbados.png
 
   - common: Oleander
@@ -86,8 +86,9 @@ items:
     location: Austin, Texas
     meaning: Caution · watchfulness
     note: >
-      The same species as the white Santa Cruz form, here a cultivar in vivid
-      pink. Elegant, evergreen — and toxic in every part.
+      The same species as the white Santa Cruz form, here in a vivid pink
+      cultivar. It is evergreen and widely planted, but every part of the plant
+      is toxic.
     image: /assets/img/art/wildlife/oleander-pink.png
 
   - common: Lanceleaf Coreopsis
@@ -96,8 +97,8 @@ items:
     location: Austin, Texas
     meaning: Cheerfulness · good spirits
     note: >
-      Sunny yellow rays around a deep brown eye, thriving along prairies,
-      roadsides, and any well-drained patch of light.
+      Bright yellow rays around a dark brown center. It grows along prairies,
+      roadsides, and other sunny, well-drained ground.
     image: /assets/img/art/wildlife/lanceleaf-coreopsis.png
 
   - common: American Pokeweed
@@ -106,8 +107,8 @@ items:
     location: Austin, Texas
     meaning: No traditional floriography
     note: >
-      Trailing spikes of tiny pink flowers give way to ink-dark red-purple
-      berries. A striking North American native — and best not eaten.
+      Spikes of small white-to-pink flowers ripen into dark purple-black
+      berries. A common North American native, and toxic if eaten.
     image: /assets/img/art/wildlife/pokeweed.png
 
   - common: Bougainvillea
@@ -116,8 +117,8 @@ items:
     location: Austin, Texas
     meaning: Passion · welcome
     note: >
-      The papery “petals” are really bracts wrapped around the tiny true
-      flowers — the cascading triangle-walls I kept passing all over town.
+      The papery “petals” are actually bracts surrounding the tiny true flowers.
+      I passed fences and walls covered in it all over town.
     image: /assets/img/art/wildlife/bougainvillea.png
 
   - common: White Leadwort
@@ -126,8 +127,8 @@ items:
     location: Austin, Texas
     meaning: Sometimes hope · friendship
     note: >
-      A white, five-lobed pinwheel of a flower. Identified only tentatively —
-      the photo caught a single fallen bloom.
+      A white, five-lobed flower shaped like a pinwheel. The identification is
+      tentative because my photo shows only a single fallen bloom.
     image: /assets/img/art/wildlife/white-leadwort.png
 
   - common: White Eastern Gray Squirrel
@@ -136,8 +137,8 @@ items:
     type: Wildlife · leucistic
     location: Austin, Texas
     note: >
-      White-to-cream fur with dark eyes points to leucism rather than true
-      albinism — a lucky, ghostly sighting among the oaks.
+      White-to-cream fur with dark eyes suggests leucism rather than true
+      albinism. I was lucky to spot this one among the oaks.
     image: /assets/img/art/wildlife/white-squirrel.png
 
   # Self-portrait finale — rendered wide, so it spans the full width below the grid.
@@ -147,9 +148,9 @@ items:
     location: Austin, Texas & Seoul, South Korea
     meaning: Curiosity · warmth
     note: >
-      Found among the flowers — the one who gathered this whole collection.
-      Frequently spotted at the Perry-Castañeda and Samsung libraries from
-      9am to 10pm, usually surrounded by companions and leading the group;
-      enjoys baking and hopping between coffee shops.
+      Found among the flowers: the one who gathered this collection. Frequently
+      spotted at the Perry-Castañeda and Samsung libraries from 9 a.m. to 10
+      p.m., usually with friends and leading the group. Enjoys baking and
+      hopping between coffee shops.
     image: /assets/img/art/wildlife/homo-sapiens.png
     wide: true
