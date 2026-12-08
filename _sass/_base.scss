@@ -1955,6 +1955,31 @@ footer.sticky-bottom {
           z-index: 2;
           cursor: pointer;
         }
+
+        // hover: the figure eases in a little inside its frame
+        transition: box-shadow 0.45s ease;
+
+        img.preview {
+          transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        &:hover {
+          box-shadow: 4px 6px 16px rgba(0, 0, 0, 0.14);
+
+          img.preview {
+            transform: scale(1.035);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          img.preview {
+            transition: none;
+          }
+
+          &:hover img.preview {
+            transform: none;
+          }
+        }
       }
 
       .preview {
