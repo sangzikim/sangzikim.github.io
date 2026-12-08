@@ -28,8 +28,8 @@
 <canvas class="film-scratches" aria-hidden="true"></canvas>
 {% assign film_mode = site.film_transition | default: 'burn' %}
 <div class="film-shutter film-shutter--{{ film_mode }}"
-     data-exit="{% if film_mode == 'shutter' %}110{% else %}150{% endif %}"
-     data-enter="{% if film_mode == 'shutter' %}650{% else %}450{% endif %}"
+     data-exit="{% if film_mode == 'shutter' %}110{% else %}80{% endif %}"
+     data-enter="{% if film_mode == 'shutter' %}650{% else %}250{% endif %}"
      aria-hidden="true">
   <div class="film-burn"></div>
   <div class="film-leak"></div>
@@ -213,17 +213,17 @@
       radial-gradient(72% 74% at 56% 54%, rgba(255, 138, 72, 0.5), transparent 76%);
     filter: blur(26px);
   }
-  /* leaving (~0.15 s): the light flashes up behind the text */
-  .film-shutter--burn.is-closing .film-burn { animation: burn-flare 0.15s cubic-bezier(.2, 0, .4, 1) forwards; }
+  /* leaving (~0.08 s): the light flashes up behind the text */
+  .film-shutter--burn.is-closing .film-burn { animation: burn-flare 0.075s cubic-bezier(.2, 0, .4, 1) forwards; }
   @keyframes burn-flare {
     from { opacity: 0; transform: scale(0.85); }
-    to   { opacity: 1; transform: scale(1.12); }
+    to   { opacity: 0.6; transform: scale(1.12); }
   }
   /* arriving: lit, then the glow fades out */
-  html.film-entering .film-shutter--burn .film-burn { opacity: 1; transform: scale(1.12); }
-  .film-shutter--burn.is-opening .film-burn { animation: burn-off 0.4s cubic-bezier(.2, .6, .3, 1) both; }
+  html.film-entering .film-shutter--burn .film-burn { opacity: 0.6; transform: scale(1.12); }
+  .film-shutter--burn.is-opening .film-burn { animation: burn-off 0.2s cubic-bezier(.2, .6, .3, 1) both; }
   @keyframes burn-off {
-    from { opacity: 1; transform: scale(1.12); }
+    from { opacity: 0.6; transform: scale(1.12); }
     to   { opacity: 0; transform: scale(1.3); }
   }
 
