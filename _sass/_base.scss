@@ -1030,19 +1030,13 @@ body {
     margin: 0;
   }
 
-  // a personal aside, set in italic after a short dash
+  // a personal aside, set in italic
   .interview-note {
     font-size: 0.9rem;
     line-height: 1.5;
     font-style: italic;
     color: var(--global-text-color);
     margin: 0.5rem 0 0;
-
-    &::before {
-      content: "\2014\2002";
-      font-style: normal;
-      color: var(--global-theme-color);
-    }
   }
 
   .interview-link {

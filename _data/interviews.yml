@@ -52,7 +52,7 @@ sections:
       - date: 2025-10-01
         source: SKKU Webzine
         title: "“Three Students, Three Colors: Designing the Future with SW and AI” (Junwoo Park, Dongwan Kim, and SangHo Kim)"
-        title_original: "‘3인 3색, SW와 AI로 미래를 설계하다’ — 박준우, 김동완, 김상호 학우"
+        title_original: "‘3인 3색, SW와 AI로 미래를 설계하다’, 박준우, 김동완, 김상호 학우"
         description: A Student Success Story feature on three students working in software and AI.
         url: https://www.skku.edu/skku/research/industry/StudentChallenge_view.do?mode=view&articleNo=130468&article.offset=0&articleLimit=9
         image: /assets/img/interviews/three_students.jpg
@@ -62,7 +62,7 @@ sections:
       - date: 2025-08-13
         source: CEO Journal
         title: "“Diplomacy and Technology Are, in the End, Connections for People”"
-        title_original: "“외교와 기술, 결국은 사람을 위한 연결입니다 — [세상 읽기] 김상호 과학기술정보통신부 AI국 청년 자문위원”"
+        title_original: "“외교와 기술, 결국은 사람을 위한 연결입니다, [세상 읽기] 김상호 과학기술정보통신부 AI국 청년 자문위원”"
         description: Interview on bridging technology and diplomacy across welfare, security, and international cooperation.
         url: https://www.ceojhn.com/news/articleView.html?idxno=8883
         image: /assets/img/interviews/ceojournal.jpg
@@ -72,7 +72,7 @@ sections:
       - date: 2025-08-07
         source: SKKU CSE
         title: "Young Trilateral Leaders (YTL) Osaka Summit: Next-Generation U.S.–Japan–Korea Leaders Gather"
-        title_original: "Young Trilateral Leaders (YTL) Osaka Summit — 한·미·일 차세대 리더들 한자리에"
+        title_original: "Young Trilateral Leaders (YTL) Osaka Summit, 한·미·일 차세대 리더들 한자리에"
         description: Student report on the Osaka summit.
         url: https://skb.skku.edu/swuniv/Data.do?mode=view&articleNo=204421&article.offset=0&articleLimit=12
         image: /assets/img/interviews/ytl_skku_cse_thumb.jpg
