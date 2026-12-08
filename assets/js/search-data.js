@@ -23,13 +23,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/art/";
           },
-        },{id: "nav-publications",
-          title: "publications",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/publications/";
-          },
         },{id: "nav-interviews",
           title: "interviews",
           description: "",
