@@ -5,9 +5,9 @@
   1. Background: a light parchment tint, visible film grain, a soft vignette, a
      slowly drifting warm glow, and "crackle": dust specks, hairs and the odd
      scratch flickering like old film in a projector.
-  2. Page changes: a light-leak / film-burn streak sweeps across while a hard-
-     edged iris closes to black; the next page opens through the iris as the
-     burn fades, with a brief warm flash.
+  2. Page changes: film-burn light floods the frame while a black disc grows
+     from the centre until the screen is dark; on the next page the disc shrinks
+     back to the centre and vanishes as the burn fades, with a brief warm flash.
   Visitors who ask for reduced motion get the still texture only.
 -->
 <div class="film-look" aria-hidden="true">
@@ -92,19 +92,20 @@
   .film-shutter.is-active,
   html.film-entering .film-shutter { visibility: visible; }
 
-  /* the iris: a hard-edged hole in a black frame (huge box-shadow) */
+  /* the black disc in the middle of the burn, with a warm halation rim */
   .film-iris {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 150vmax; /* just covers the screen diagonal */
-    height: 150vmax;
+    width: 0;
+    height: 0;
     border-radius: 50%;
     transform: translate(-50%, -50%);
+    background: #0c0a08;
     box-shadow:
-      0 0 0 300vmax #0c0a08,
-      inset 0 0 0 2px rgba(255, 214, 160, 0.35),
-      inset 0 0 40px rgba(12, 10, 8, 0.85);
+      0 0 0 2px rgba(255, 196, 130, 0.35),
+      0 0 60px 26px rgba(255, 120, 40, 0.55),
+      0 0 160px 60px rgba(220, 60, 25, 0.35);
   }
 
   /* film burn: warm streaks sweeping across, plus a hot spot */
@@ -126,7 +127,7 @@
     opacity: 0;
   }
 
-  /* leaving (0.65s): burn sweeps in from the left while the iris closes */
+  /* leaving (0.65s): burn sweeps in while the black disc grows from the centre */
   .film-shutter.is-closing .film-leak  { animation: burn-in 0.65s ease-out forwards; }
   .film-shutter.is-closing .film-iris  { animation: iris-close 0.65s cubic-bezier(.45, 0, .55, 1) forwards; }
   .film-shutter.is-closing .film-flash { animation: flash-close 0.65s ease-in forwards; }
@@ -135,8 +136,9 @@
     to   { opacity: 1; transform: translateX(0) skewX(-8deg); }
   }
   @keyframes iris-close {
-    from { width: 150vmax; height: 150vmax; }
-    to   { width: 0; height: 0; }
+    0%   { width: 0; height: 0; }
+    25%  { width: 0; height: 0; }
+    100% { width: 150vmax; height: 150vmax; } /* covers the screen diagonal */
   }
   @keyframes flash-close {
     0%, 70% { opacity: 0; }
@@ -144,15 +146,15 @@
     100%    { opacity: 0; }
   }
 
-  /* arriving: closed and burning, hold a beat, then open as the burn fades */
-  html.film-entering .film-iris { width: 0; height: 0; }
+  /* arriving: dark and burning, hold a beat, then the disc shrinks away */
+  html.film-entering .film-iris { width: 150vmax; height: 150vmax; }
   html.film-entering .film-leak { opacity: 1; transform: translateX(0) skewX(-8deg); }
   .film-shutter.is-opening .film-iris  { animation: iris-open 0.85s cubic-bezier(.45, 0, .4, 1) 0.12s both; }
   .film-shutter.is-opening .film-leak  { animation: burn-out 1s ease-out both; }
   .film-shutter.is-opening .film-flash { animation: flash-open 0.5s ease-out both; }
   @keyframes iris-open {
-    from { width: 0; height: 0; }
-    to   { width: 150vmax; height: 150vmax; }
+    from { width: 150vmax; height: 150vmax; }
+    to   { width: 0; height: 0; }
   }
   @keyframes burn-out {
     from { opacity: 1; transform: translateX(0) skewX(-8deg); }
