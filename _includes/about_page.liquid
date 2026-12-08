@@ -89,3 +89,37 @@
     </section>
   {% endfor %}
 </div>
+
+<script>
+  // Click-to-reveal ("answer") spoilers: swapping the short cue for the full
+  // answer reflows the paragraph, which used to make the lines below jump.
+  // Animate the paragraph's height between its old and new size instead, while
+  // the answer itself fades in (see .reveal-text in _base.scss).
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.addEventListener('change', function (e) {
+      var toggle = e.target;
+      if (!toggle.classList || !toggle.classList.contains('reveal-toggle')) return;
+      var block = toggle.closest('p, li') || toggle.parentElement;
+      // measure the old height by briefly undoing the toggle, then the new one
+      toggle.checked = !toggle.checked;
+      var from = block.getBoundingClientRect().height;
+      toggle.checked = !toggle.checked;
+      var to = block.getBoundingClientRect().height;
+      if (Math.abs(to - from) < 1) return;
+      block.style.overflow = 'hidden';
+      block.style.height = from + 'px';
+      void block.offsetHeight; // commit the start height
+      block.style.transition = 'height 0.38s cubic-bezier(.3,.7,.2,1)';
+      block.style.height = to + 'px';
+      var done = function () {
+        block.style.height = '';
+        block.style.overflow = '';
+        block.style.transition = '';
+        block.removeEventListener('transitionend', done);
+      };
+      block.addEventListener('transitionend', done);
+      setTimeout(done, 450);
+    });
+  })();
+</script>

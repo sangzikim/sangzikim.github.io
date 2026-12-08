@@ -1062,7 +1062,7 @@ ul.task-list input[type="checkbox"] {
       border-radius: 0 6px 6px 0;
       background: linear-gradient(
         90deg,
-        rgba(191, 87, 0, 0.07) 0%,
+        color-mix(in srgb, var(--global-theme-color) 7%, transparent) 0%,
         transparent 100%
       );
 
@@ -1086,6 +1086,11 @@ ul.task-list input[type="checkbox"] {
     }
 
     .reveal-box {
+      // undo Bootstrap's label defaults (inline-block + bottom margin): the
+      // answer must flow and wrap inside the sentence like ordinary text
+      display: inline;
+      margin: 0;
+      font: inherit;
       cursor: pointer;
     }
 
@@ -1110,9 +1115,27 @@ ul.task-list input[type="checkbox"] {
       display: inline;
       padding: 0 0.25em;
       border-radius: 3px;
-      background: rgba(191, 87, 0, 0.12);
+      background: color-mix(in srgb, var(--global-theme-color) 14%, transparent);
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
+      animation: reveal-in 0.45s ease both;
+    }
+
+    // the cue fades back in when the answer is folded away again
+    .reveal-toggle:not(:checked) ~ .reveal-box .reveal-cue {
+      animation: reveal-in 0.3s ease both;
+    }
+
+    @keyframes reveal-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-text,
+      .reveal-cue {
+        animation: none !important;
+      }
     }
   }
 
