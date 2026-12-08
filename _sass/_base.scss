@@ -412,8 +412,8 @@ body {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin: 1.8rem auto 0.5rem; // breathing room below the tilted back photo
-    padding: 0.5rem 1rem;
+    margin: 1.8rem auto 1.2rem; // breathing room below the tilted back photo
+    padding: 0.72rem 1.15rem;
     border: 1px solid var(--global-theme-color);
     border-radius: 999px;
     background: var(--global-bg-color);

@@ -199,38 +199,50 @@
   .film-shutter--burn .film-leak,
   .film-shutter--burn .film-flash { display: none; }
 
-  /* the flash lights up the background behind the page, so text and pictures
-     stay crisp on top while the light blooms behind them */
-  .film-shutter--burn { z-index: -1; }
-
+  /* a bright, light, warm-white bloom over the screen for an instant */
   .film-burn {
     position: absolute;
     inset: -20%;
     opacity: 0;
     background:
-      radial-gradient(34% 40% at 46% 46%, rgba(255, 214, 140, 0.95), transparent 70%),
-      radial-gradient(52% 56% at 50% 50%, rgba(255, 176, 86, 0.8), transparent 72%),
-      radial-gradient(72% 74% at 56% 54%, rgba(255, 138, 72, 0.5), transparent 76%);
-    filter: blur(26px);
+      radial-gradient(40% 46% at 48% 46%, rgba(255, 253, 246, 1), transparent 72%),
+      radial-gradient(62% 66% at 50% 50%, rgba(255, 244, 222, 0.9), transparent 74%),
+      radial-gradient(85% 85% at 54% 54%, rgba(255, 228, 196, 0.6), transparent 78%);
+    filter: blur(24px);
   }
-  /* leaving (~0.08 s): the light flashes up behind the text */
-  .film-shutter--burn.is-closing .film-burn { animation: burn-flare 0.075s cubic-bezier(.2, 0, .4, 1) forwards; }
+  /* leaving (~0.08 s): bloom up */
+  .film-shutter--burn.is-closing .film-burn { animation: burn-flare 0.08s ease-out forwards; }
   @keyframes burn-flare {
-    from { opacity: 0; transform: scale(0.85); }
-    to   { opacity: 0.6; transform: scale(1.12); }
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 0.85; transform: scale(1.1); }
   }
-  /* arriving: lit, then the glow fades out */
-  html.film-entering .film-shutter--burn .film-burn { opacity: 0.6; transform: scale(1.12); }
-  .film-shutter--burn.is-opening .film-burn { animation: burn-off 0.2s cubic-bezier(.2, .6, .3, 1) both; }
+  /* arriving: bloom fades fast while the page settles in */
+  html.film-entering .film-shutter--burn .film-burn { opacity: 0.85; transform: scale(1.1); }
+  .film-shutter--burn.is-opening .film-burn { animation: burn-off 0.12s ease-out both; }
   @keyframes burn-off {
-    from { opacity: 0.6; transform: scale(1.12); }
-    to   { opacity: 0; transform: scale(1.3); }
+    from { opacity: 0.85; transform: scale(1.1); }
+    to   { opacity: 0; transform: scale(1.18); }
+  }
+
+  /* the new page: content starts slightly enlarged and washed to white, the
+     text darkens to black within ~0.1 s, and the content settles to size.
+     (fill: backwards, so no transform lingers once it has played) */
+  html.film-entering.film-burn-mode [role="main"] { opacity: 0; transform: scale(1.03); }
+  html.film-arriving [role="main"] {
+    transform-origin: 50% 30vh;
+    animation: content-arrive 0.36s cubic-bezier(.2, .7, .2, 1) backwards;
+  }
+  @keyframes content-arrive {
+    0%   { opacity: 0; transform: scale(1.03); }
+    28%  { opacity: 1; }
+    100% { opacity: 1; transform: scale(1); }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .film-grain, .film-blob { animation: none; }
     .film-dust, .film-scratches { display: none; }
     .film-shutter { display: none !important; }
+    html.film-arriving [role="main"] { animation: none; }
   }
 </style>
 
@@ -303,11 +315,16 @@
     var shutter = document.querySelector('.film-shutter');
     if (!shutter) return;
 
+    var burnMode = shutter.classList.contains('film-shutter--burn');
     function open() {
       if (!root.classList.contains('film-entering')) return;
       shutter.classList.remove('is-closing');
       shutter.classList.add('is-active', 'is-opening');
-      root.classList.remove('film-entering');
+      if (burnMode) {
+        root.classList.add('film-arriving');
+        setTimeout(function () { root.classList.remove('film-arriving'); }, 420);
+      }
+      root.classList.remove('film-entering', 'film-burn-mode');
       setTimeout(function () { shutter.classList.remove('is-active', 'is-opening'); }, +shutter.dataset.enter || 650);
     }
     requestAnimationFrame(function () { requestAnimationFrame(open); });

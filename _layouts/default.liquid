@@ -35,7 +35,7 @@
         try {
           if (sessionStorage.getItem('film-enter')) {
             sessionStorage.removeItem('film-enter');
-            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('film-entering');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('film-entering'{% if site.film_transition != 'shutter' %}, 'film-burn-mode'{% endif %});
           }
         } catch (e) {}
       </script>
