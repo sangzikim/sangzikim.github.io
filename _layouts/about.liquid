@@ -19,6 +19,7 @@ layout: default
   </header>
 
   <article>
+    <div class="about-intro">
     {% if page.profile %}
       <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
         {% if page.profile.image %}
@@ -164,6 +165,7 @@ layout: default
     {% endif %}
 
     <div class="clearfix about-bio">{{ content }}</div>
+    </div>
 
     <!-- Selected papers -->
     {% if page.selected_papers %}

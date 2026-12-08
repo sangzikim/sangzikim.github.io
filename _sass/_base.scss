@@ -252,12 +252,12 @@ ul.task-list input[type="checkbox"] {
 
 // Profile
 
-// Phones: a photo card swiped sideways must not widen (and zoom out) the page.
-@media (max-width: 575.98px) {
-  html,
-  body {
-    overflow-x: clip;
-  }
+// The tilted photo stack (and a card swiped sideways on phones) must never
+// widen the page; clip rather than scroll horizontally. `clip` does not create
+// a scroll container, so sticky elements keep working.
+html,
+body {
+  overflow-x: clip;
 }
 
 .profile {
@@ -396,6 +396,31 @@ ul.task-list input[type="checkbox"] {
 
 .profile.float-right {
   margin-left: 2rem;
+}
+
+// Home intro: text and photo stack side by side, the photos centred against
+// the height of the text (phones keep the stacked layout).
+@media (min-width: 576px) {
+  .about-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27%;
+    column-gap: 2rem;
+    align-items: center;
+
+    > .profile {
+      grid-column: 2;
+      grid-row: 1;
+      width: auto;
+      margin-left: 0;
+      float: none !important; // override Bootstrap's .float-right
+    }
+
+    > .about-bio {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+    }
+  }
 }
 
 .profile.float-left {
@@ -2376,6 +2401,11 @@ html.transition *:after {
     // long link text (e.g. a full university name) may still wrap: {: .wrap}
     a.wrap {
       white-space: normal;
+    }
+
+    // the serif face has no 500/600 weight, so plain <strong> asks for real bold
+    strong {
+      font-weight: 700;
     }
 
     // bold key phrases in the accent color: <strong class="hl">...</strong>
