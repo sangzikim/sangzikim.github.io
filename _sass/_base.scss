@@ -2547,6 +2547,17 @@ html.transition *:after {
           line-height: 1;
           color: var(--global-theme-color);
         }
+
+        // the matching closing mark, set inline after the question mark
+        &::after {
+          content: "\201D";
+          margin-left: 0.08em;
+          font-size: 1.9em;
+          font-style: normal;
+          line-height: 0;
+          vertical-align: -0.12em;
+          color: var(--global-theme-color);
+        }
       }
 
       @media (max-width: 576px) {
@@ -2554,6 +2565,7 @@ html.transition *:after {
         &::after { left: 1.4rem; }
         .rq-label { margin-left: -1.4rem; }
         p { font-size: 1.15rem; }
+        p br { display: none; } // let balance wrap it on phones
         p::before { left: -1.45rem; font-size: 2.6rem; }
       }
     }
